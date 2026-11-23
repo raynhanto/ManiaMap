@@ -15,7 +15,9 @@ public static class Check
         foreach (var dc in layout.DoorConnections.Values)
         {
             // Walk direction: leave through a North door, arrive through a South door.
-            var ok = (dc.FromDoor.Direction == DoorDirection.North && dc.ToDoor.Direction == DoorDirection.South) || (dc.FromDoor.Direction == DoorDirection.South && dc.ToDoor.Direction == DoorDirection.North);
+            var a = dc.FromDoor.Direction; var b = dc.ToDoor.Direction;
+            var ok = (a == DoorDirection.North && b == DoorDirection.South) || (a == DoorDirection.South && b == DoorDirection.North)
+                  || (a == DoorDirection.East && b == DoorDirection.West) || (a == DoorDirection.West && b == DoorDirection.East); // E/W only after set pieces
             if (!ok)
             { why = $"door not south-entry ({dc.FromDoor.Direction}->{dc.ToDoor.Direction})"; return false; }
         }

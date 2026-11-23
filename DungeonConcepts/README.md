@@ -16,3 +16,19 @@ Rules baked in: 1 cell = 24 studs (trail width); arenas <= 5 cells = 120 studs (
 
 JSON: `x` = east, `z` = south (studs, from the layout's top-left), `floorYEntry/Exit` = height in studs relative to zone start, `doors[].kind` = `open`, `gate-out`/`gate-in` (fight room locks until cleared), `secret`, `boss-gate`.
 Change the seed range in `Program.cs` or the side-room variants in `ZoneGraph.cs` to get other candidates.
+
+## Sunken Grotto batch (dungeon 2)
+
+Built from `docs/DUNGEON-SUNKEN-GROTTO-CONCEPT.md` in the game repo (read only). Code in `Grotto/`.
+
+```bash
+export PATH=$HOME/.dotnet:$PATH
+dotnet run -c Release -- grotto out-grotto 4   # 4 candidates (A-D) per zone -> out-grotto/Z<zone>-<A..D>.json/.svg
+./make-grotto-pictures.sh                      # PNGs + SunkenGrotto-Zone<N>-candidates.png contact sheets
+```
+
+- Winding trails are generated (random self-avoiding walks, never more than 3 cells straight; the Chain Bridge ends in a straight 5-cell run).
+- Set pieces are hand-made composite rooms: Coral Plaza with the Aqueduct crossing 12 studs over it, and the Grand Cascade spiral (3 stair flights, waterfall, plunge pool, exit tunnel under an arch, secret door, water-lift shortcut). Boss is a round cave.
+- Heights come from the concept (y96 down to y-12): stairs are 12-stud flights over 3 cells (slope 0.17), the Glass Way and Chain Bridge are ramps.
+- Variants: B and D mirror the zone-2 set pieces and add one extra optional room.
+- JSON `parts[]`: cells with x/z/y and kind (floor, stairs, flooded, basin, glass, bridge, water, rock), `centerline` (smooth path to build), `features` (valves, divers, lanterns, siren pools, eel holes...), `doors[]` with kind, `routeProfile` for the side view.
