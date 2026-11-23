@@ -4,7 +4,7 @@ using MPewsey.ManiaMap.Graphs;
 namespace Grotto;
 
 public class NodeSpec { public int Id; public string Name = "", Type = "", Group = ""; public double Y; public double? ExitY; public List<string> Feat = new(); }
-public class EdgeSpec { public int From, To; public string Name = "", Type = "trail", Group = ""; public bool Ramp, Flooded, Glass, Bridge; public List<string> Feat = new(); }
+public class EdgeSpec { public int From, To; public string Name = "", Type = "trail", Group = ""; public bool Ramp, Flooded, Glass, Bridge, Lift; public List<string> Feat = new(); }
 
 public class ZoneSpec
 {
@@ -93,26 +93,26 @@ public static class Zones
                 break;
             case 2:
                 z.Title = "Zone 2: Pearl Shrine (Drowned Town)"; z.Theme = "town";
-                string side = mirror ? "E" : "W"; char sc = mirror ? 'E' : 'W'; // trail entered from the side the set piece exits on
-                z.Groups.Add("Plaza", Tpl.PlazaAqueduct(mirror));
-                z.Groups.Add("Spiral", Tpl.Spiral(mirror));
-                AddTrails(z.Groups, rnd, "S13", 'S', 13); AddTrails(z.Groups, rnd, "S5", 'S', 5);
-                AddTrails(z.Groups, rnd, side + "9", sc, 9); AddTrails(z.Groups, rnd, side + "13", sc, 13);
+                AddTrails(z.Groups, rnd, "S13", 'S', 13); AddTrails(z.Groups, rnd, "S9", 'S', 9); AddTrails(z.Groups, rnd, "S5", 'S', 5); AddTrails(z.Groups, rnd, "S18", 'S', 18);
+                z.Groups.Add("Lift3", Tpl.LiftShaft(3));
                 N(z, 0, "2-01 Drained Hall", "start", "Start", 72);
-                N(z, 1, "2-02 Coral Plaza + Aqueduct", "plaza", "Plaza", 48);
-                N(z, 2, "Grand Cascade (spiral)", "spiral", "Spiral", 60);
-                N(z, 3, "2-03 Lens Vault", "arena", "Arena", 24, null, "tide-lens");
-                N(z, 4, "2-04 Pearl Shrine", "arena", "Arena5", 24, null, "shrine", "mini-boss");
+                N(z, 1, "2-02 Coral Plaza (in a pit)", "arena", "Arena", 48);
+                N(z, 2, "Cascade Rim", "junction", "Junction", 48, null, "waterfall-view");
+                N(z, 6, "2-03 Plunge Pool Landing", "arena", "Arena", 36, null, "plunge-pool", "perch:2");
+                N(z, 3, "2-04 Lens Vault", "arena", "Arena", 24, null, "tide-lens");
+                N(z, 4, "2-05 Pearl Shrine", "arena", "Arena5", 24, null, "shrine", "mini-boss");
                 N(z, 5, "Advance pad", "exit", "Exit", 24);
                 E(z, 0, 1, "Grand Stair", "trail", "S13");
-                E(z, 1, 2, "Trail F", "trail", side + "9", "pools:1");
-                E(z, 2, 3, "Trail G", "trail", side + "13", "pools:1");
+                E(z, 1, 2, "Trail F", "trail", "S9", "pools:1");
+                E(z, 2, 6, "Cascade Stair (beside the waterfall)", "trail", "S18", "waterfall", "pools:1");
+                E(z, 6, 3, "Water lift", "trail", "Lift3").Lift = true;
                 E(z, 3, 4, "Trail to Shrine", "trail", "S5");
                 E(z, 4, 5, "Shrine exit", "trail", "S5");
-                N(z, 10, "2-S1 Pearl Diver's Grave (secret)", "secret", "Secret", 60);
+                N(z, 10, "2-S1 Pearl Diver's Grave (secret)", "secret", "Secret", 48);
                 E(z, 2, 10, "Passage behind the waterfall", "secret-trail", "S5");
-                if (extra) { N(z, 11, "Extra: Coral Garden (optional)", "optional", "Optional", 24); E(z, 3, 11, "Trail to Coral Garden", "trail", "S5"); }
-                z.MainRoute = new() { 0, 1, 2, 3, 4, 5 };
+                if (variant == 1) { N(z, 11, "Extra: Coral Garden (optional)", "optional", "Optional", 24); E(z, 3, 11, "Trail to Coral Garden", "trail", "S5"); }
+                if (variant == 3) { N(z, 11, "Extra: Drowned House Cache (optional)", "optional", "Optional", 48); E(z, 1, 11, "Trail to House Cache", "trail", "S5"); }
+                z.MainRoute = new() { 0, 1, 2, 6, 3, 4, 5 };
                 break;
             default:
                 z.Title = "Zone 3: Shipwreck Halls (Siren Deep)"; z.Theme = "deep";

@@ -28,7 +28,8 @@ dotnet run -c Release -- grotto out-grotto 4   # 4 candidates (A-D) per zone -> 
 ```
 
 - Winding trails are generated (random self-avoiding walks, never more than 3 cells straight; the Chain Bridge ends in a straight 5-cell run).
-- Set pieces are hand-made composite rooms: Coral Plaza with the Aqueduct crossing 12 studs over it, and the Grand Cascade spiral (3 stair flights, waterfall, plunge pool, exit tunnel under an arch, secret door, water-lift shortcut). Boss is a round cave.
-- Heights come from the concept (y96 down to y-12): stairs are 12-stud flights over 3 cells (slope 0.17), the Glass Way and Chain Bridge are ramps.
-- Variants: B and D mirror the zone-2 set pieces and add one extra optional room.
+- Owner rule (23 Nov): no spiral, no stacked or overlapping levels, no bridge over a room. Height only steps DOWN along the route, on the trails between rooms (12-stud stair flights over 3 cells, slope 0.17; Glass Way and Chain Bridge are ramps; the water lift is a short 3-cell shaft between two neighbouring rooms).
+- `GZone.Violation()` rejects any layout where two areas are closer than 40 studs across a height drop (the draining basin inside the Sluice Chamber is exempt). Rooms are also never allowed to touch unless connected.
+- Set pieces kept: sluice valves + flooded trails + draining basin (zone 1), waterfall beside the Cascade Stair + plunge-pool landing + water lift (zone 2), Chain Bridge, Glass Way, lanterns, divers, round Hydra cave (zone 3).
+- Variants: B and D add one extra optional room.
 - JSON `parts[]`: cells with x/z/y and kind (floor, stairs, flooded, basin, glass, bridge, water, rock), `centerline` (smooth path to build), `features` (valves, divers, lanterns, siren pools, eel holes...), `doors[]` with kind, `routeProfile` for the side view.

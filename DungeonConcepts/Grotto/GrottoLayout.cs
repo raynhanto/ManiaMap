@@ -131,6 +131,8 @@ public class GZone
                 case "tide-lens": Add("lens", "Tide Lens"); break;
                 case "shrine": Add("shrine", "Pearl Shrine (rising tide)"); break;
                 case "mini-boss": Add("miniboss", "Coral Crusher"); break;
+                case "plunge-pool": Add("plunge-pool", "Plunge pool"); break;
+                case "perch": for (int i = 0; i < int.Parse(arg); i++) Add("siren-perch", "Siren perch rock"); break;
                 case "eel-lane": Add("eel", "Eel lane"); break;
                 case "hydra-pool": part.Feats.Add(new GFeat { Kind = "hydra", Label = "Drowned Hydra pool", R = (r0 + r1) / 2 + 0.5, C = (c0 + c1) / 2 + 0.5 }); break;
                 case "valves": for (int i = 0; i < int.Parse(arg); i++) { double ang = (i * 90 + 45) * Math.PI / 180; part.Feats.Add(new GFeat { Kind = "valve", Label = "Tide valve", R = (r0 + r1) / 2 + 0.5 + 3.9 * Math.Sin(ang), C = (c0 + c1) / 2 + 0.5 + 3.9 * Math.Cos(ang) }); } break;
@@ -147,7 +149,8 @@ public class GZone
         var path = info.Path; int n = path.Count; double drop = ys - ye;
         var hs = new double[n]; var stairs = new bool[n];
         int tailStart = n - info.Tail;
-        if (e.Ramp || Math.Abs(drop % 12) > 0.01)
+        if (e.Lift) { for (int i = 0; i < n; i++) hs[i] = ys + (ye - ys) * i / Math.Max(1, n - 1); }
+        else if (e.Ramp || Math.Abs(drop % 12) > 0.01)
         {
             int a = e.Bridge ? tailStart : 0, len = n - a;
             for (int i = 0; i < n; i++) hs[i] = i < a ? ys : ys - drop * Math.Min(1.0, (i - a + 0.5) / len);
@@ -168,7 +171,7 @@ public class GZone
         var part = new GPart { Name = e.Name, Type = e.Type, RoomId = room.Id.ToString() };
         for (int i = 0; i < n; i++)
         {
-            string kind = stairs[i] ? "stairs" : e.Glass ? "glass" : (e.Bridge && i >= tailStart) ? "bridge" : e.Flooded ? "flooded" : "floor";
+            string kind = e.Lift ? "lift" : stairs[i] ? "stairs" : e.Glass ? "glass" : (e.Bridge && i >= tailStart) ? "bridge" : e.Flooded ? "flooded" : "floor";
             part.Cells.Add(new GCell { R = pr + path[i].r, C = pc + path[i].c, H = hs[i], Kind = kind });
         }
         // water features beside the trail
@@ -184,9 +187,11 @@ public class GZone
         {
             var bits = f.Split(':'); int cnt = bits.Length > 1 ? int.Parse(bits[1]) : 1;
             if (bits[0] == "pools") for (int j = 0; j < cnt; j++) { int b = (int)((0.3 + 0.35 * j) * n); part.Feats.Add(Beside(b, "pool", "Siren pool")); part.Feats.Add(Beside(b + 2, "pool", "Siren pool")); }
+            if (bits[0] == "waterfall") part.Feats.Add(Beside((int)(0.5 * n), "waterfall", "Waterfall"));
             if (bits[0] == "eel") part.Feats.Add(Beside((int)(0.7 * n), "eel", "Eel hole"));
             if (bits[0] == "lantern") for (int j = 0; j < cnt; j++) part.Feats.Add(Beside((int)((0.5 + 0.1 * j) * n), "lantern", "Siren lantern"));
         }
+        if (e.Lift) part.Feats.Add(new GFeat { Kind = "note", Label = $"Water lift y{ys:0} to y{ye:0}", R = pr + path[n / 2].r + 0.5, C = pc + path[n / 2].c + 0.5 });
         if (e.Bridge) part.Feats.Add(new GFeat { Kind = "note", Label = "Chain Bridge (straight)", R = pr + path[tailStart].r + 0.5, C = pc + path[tailStart].c + 0.5 });
         if (e.Glass) part.Feats.Add(new GFeat { Kind = "note", Label = "Glass Way (air tunnel)", R = pr + path[n / 2].r + 0.5, C = pc + path[n / 2].c + 0.5 });
         if (e.Flooded) part.Feats.Add(new GFeat { Kind = "note", Label = "flooded until valve", R = pr + path[n / 2].r + 0.5, C = pc + path[n / 2].c + 0.5 });
@@ -207,6 +212,30 @@ public class GZone
             o.Add(pts[^1]); pts = o;
         }
         return pts;
+    }
+
+    // ---------- separation rule ----------
+    // Owner rule: no area may sit above/below another, and nothing across a height drop may be closer than 40 studs
+    // (monsters on a lower level must never see or reach players on an upper level). Returns null when fine.
+    public string Violation()
+    {
+        var cells = new List<(string part, int idx, GCell c, string room)>();
+        foreach (var p in Parts.Where(p => !p.Overlay && p.Walkable))
+            for (int i = 0; i < p.Cells.Count; i++) cells.Add((p.Name, i, p.Cells[i], p.RoomId));
+        var links = new HashSet<(string, string)>();
+        foreach (var d in Doors) { links.Add((d.From, d.To)); links.Add((d.To, d.From)); }
+        for (int i = 0; i < cells.Count; i++)
+            for (int j = i + 1; j < cells.Count; j++)
+            {
+                var a = cells[i]; var b = cells[j];
+                double dist = Math.Sqrt(Math.Pow(a.c.R - b.c.R, 2) + Math.Pow(a.c.C - b.c.C, 2)) * S;
+                if (dist >= 40) continue;
+                if (Math.Abs(a.c.H - b.c.H) <= 6) continue;
+                if (a.room == b.room && (a.c.Kind == "basin" || b.c.Kind == "basin")) continue; // the draining basin is part of its room
+                if (a.part == b.part && Math.Abs(a.idx - b.idx) <= 4) continue;
+                return $"{a.part} (y{a.c.H:0}) is within {dist:0} studs of {b.part} (y{b.c.H:0})";
+            }
+        return null;
     }
 
     // ---------- doors ----------

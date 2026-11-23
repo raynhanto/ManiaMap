@@ -134,68 +134,14 @@ public static class Tpl
         throw new Exception("could not make trail " + name);
     }
 
-    // ---------- set pieces ----------
-    // Coral Plaza with the Aqueduct crossing over it. 9x9 cells. Entered from the south, leaves through the east
-    // (or west when mirrored) side. The aqueduct deck runs 12 studs above the plaza floor.
-    public static RoomTemplate PlazaAqueduct(bool mirror)
+    // Short straight shaft for the water lift (a lift between two neighbouring rooms, no overlap).
+    public static RoomTemplate LiftShaft(int len)
     {
-        const int N = 9;
-        int M(int c) => mirror ? N - 1 - c : c;
-        var cells = Block(N, N);
-        var info = new TInfo { Kind = "composite", ExitDrop = 12, Variant = mirror ? "mirror" : "normal" };
-        for (int r = 0; r < N; r++) for (int c = 0; c < N; c++) { info.CellKind[(r, c)] = "rock"; info.PartOf[(r, c)] = "rock"; info.HRel[(r, c)] = 0; }
-        for (int r = 4; r <= 8; r++) for (int c = 2; c <= 6; c++) { var k = (r, M(c)); info.CellKind[k] = "floor"; info.PartOf[k] = "Coral Plaza"; info.HRel[k] = 0; }
-        var path = new List<(int, int)>();
-        for (int r = 8; r >= 4; r--) path.Add((r, 4));
-        var ph = new List<double>(); for (int i = 0; i < 5; i++) ph.Add(0);
-        var loop = new (int r, int c, double h)[] { (3, 4, 2), (2, 4, 6), (2, 3, 10), (2, 2, 12), (2, 1, 12), (2, 0, 12), (3, 0, 12), (4, 0, 12), (5, 0, 12), (6, 0, 12) };
-        foreach (var (r, c, h) in loop) { var k = (r, M(c)); info.CellKind[k] = "floor"; info.PartOf[k] = "Loop climb"; info.HRel[k] = h; path.Add(k); ph.Add(h); }
-        for (int c = 1; c <= 8; c++)
-        {
-            var k = (6, M(c)); path.Add(k); ph.Add(12); info.Overlay.Add(k); info.OverlayKind[k] = "aqueduct"; info.HRel[(k.Item1, k.Item2)] = info.CellKind[k] == "floor" && c is >= 2 and <= 6 ? 0 : 12;
-            if (!(c is >= 2 and <= 6)) { info.CellKind[k] = "floor"; info.PartOf[k] = "Aqueduct"; info.HRel[k] = 12; }
-        }
-        info.Path = path; info.PathH = ph;
-        cells[8, 4].SetDoors("S", Door.TwoWayEntrance);
-        cells[6, M(8)].SetDoors(mirror ? "W" : "E", Door.TwoWayExit);
-        var t = new RoomTemplate(Reg.NextId(), mirror ? "Plaza+Aqueduct (mirror)" : "Plaza+Aqueduct", cells);
-        Reg.Info[t.Id] = info; return t;
-    }
-
-    // Grand Cascade: one clockwise turn round a sinkhole, 36 studs down in three stair flights, behind the waterfall,
-    // exit tunnel under the arch, a secret door in the waterfall wall (north). 9x9 cells.
-    public static RoomTemplate Spiral(bool mirror)
-    {
-        const int N = 9;
-        int M(int c) => mirror ? N - 1 - c : c;
-        var cells = Block(N, N);
-        var info = new TInfo { Kind = "composite", ExitDrop = -36, Variant = mirror ? "mirror" : "normal" };
-        for (int r = 0; r < N; r++) for (int c = 0; c < N; c++) { info.CellKind[(r, c)] = "water"; info.PartOf[(r, c)] = "Sinkhole"; info.HRel[(r, c)] = -40; }
-        var path = new List<(int, int, double)>();
-        for (int r = 8; r >= 0; r--) path.Add((r, 0, 0));
-        for (int c = 1; c <= 8; c++) path.Add((0, c, 0));
-        double[] hd = { -2, -6, -10, -12, -14, -18, -22, -24 };
-        for (int r = 1; r <= 8; r++) path.Add((r, 8, hd[r - 1]));
-        for (int c = 7; c >= 3; c--) path.Add((8, c, -24));
-        path.Add((7, 3, -24)); path.Add((6, 3, -24));
-        for (int c = 4; c <= 6; c++) path.Add((6, c, -24));
-        path.Add((5, 6, -26)); path.Add((4, 6, -30)); path.Add((3, 6, -34));
-        var order = new List<(int, int)>();
-        var oh = new List<double>();
-        foreach (var (r, c, h) in path) { var k = (r, M(c)); info.CellKind[k] = "floor"; info.PartOf[k] = "Grand Cascade"; info.HRel[k] = h; order.Add(k); oh.Add(h); }
-        var tun = (3, M(7)); info.CellKind[tun] = "floor"; info.PartOf[tun] = "Exit tunnel"; info.HRel[tun] = -36; order.Add(tun); oh.Add(-36);
-        var arch = (3, M(8)); order.Add(arch); oh.Add(-36); info.Overlay.Add(tun); info.OverlayKind[tun] = "tunnel"; info.Overlay.Add(arch); info.OverlayKind[arch] = "tunnel";
-        info.Path = order; info.PathH = oh;
-        info.Feats.Add(("waterfall", 0, M(4), "Waterfall (path passes behind it)"));
-        info.Feats.Add(("plunge-pool", 4, M(4), "Plunge pool"));
-        info.Feats.Add(("siren-perch", 5, M(5), "Siren perch rock"));
-        info.Feats.Add(("siren-perch", 3, M(4), "Siren perch rock"));
-        info.Feats.Add(("lift-top", 1, M(0), "Water lift top (y60)"));
-        info.Feats.Add(("lift-bottom", 3, M(7), "Water lift bottom (y24)"));
-        cells[8, M(0)].SetDoors("S", Door.TwoWayEntrance);
-        cells[3, M(8)].SetDoors(mirror ? "W" : "E", Door.TwoWayExit);
-        cells[0, 4].SetDoors("N", Door.TwoWayExit); // secret door behind the waterfall
-        var t = new RoomTemplate(Reg.NextId(), mirror ? "Cascade spiral (mirror)" : "Cascade spiral", cells);
-        Reg.Info[t.Id] = info; return t;
+        var c = Block(len, 1);
+        c[len - 1, 0].SetDoors("S", Door.TwoWayEntrance);
+        c[0, 0].SetDoors("N", Door.TwoWayExit);
+        var t = new RoomTemplate(Reg.NextId(), $"Lift shaft {len}", c);
+        Reg.Info[t.Id] = new TInfo { Kind = "trail", Path = Enumerable.Range(0, len).Select(i => (len - 1 - i, 0)).ToList() };
+        return t;
     }
 }

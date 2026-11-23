@@ -61,6 +61,7 @@ public static class Render
                     case "stairs": sb.Append($"<rect x='{F(x)}' y='{F(y)}' width='{P}' height='{P}' fill='url(#st)'/>"); break;
                     case "flooded": case "basin":
                         sb.Append($"<rect x='{F(x)}' y='{F(y)}' width='{P}' height='{P}' fill='#2FB7B0' fill-opacity='.6'/><rect x='{F(x)}' y='{F(y)}' width='{P}' height='{P}' fill='url(#wv)'/>"); break;
+                    case "lift": sb.Append($"<rect x='{F(x + 1)}' y='{F(y + 1)}' width='{P - 2}' height='{P - 2}' fill='#ffd400' fill-opacity='.75' stroke='#000' stroke-width='1'/>"); break;
                     case "glass": sb.Append($"<rect x='{F(x + 1.5)}' y='{F(y + 1.5)}' width='{P - 3}' height='{P - 3}' fill='#bff6ff' fill-opacity='.55' stroke='#35c4d6' stroke-width='1.2'/>"); break;
                     case "bridge": sb.Append($"<rect x='{F(x + 3)}' y='{F(y)}' width='{P - 6}' height='{P}' fill='#8a5a2b' fill-opacity='.8'/>"); break;
                 }
@@ -167,6 +168,7 @@ public static class Render
         void Key(string label, string svg, int wBox = 22) { sb.Append(svg.Replace("{x}", lx2.ToString()).Replace("{y}", ly.ToString())); sb.Append($"<text x='{lx2 + wBox + 4}' y='{ly + 3}' font-size='9.5' fill='#333'>{label}</text>"); lx2 += wBox + 12 + label.Length * 5; if (lx2 > w - 120) { lx2 = lx; ly += 20; } }
         Key("stairs", "<rect x='{x}' y='{y}' width='16' height='12' fill='#ddd' stroke='#333'/><rect x='{x}' y='{y}' width='16' height='12' fill='url(#st)'/>", 16);
         Key("flooded / basin", "<rect x='{x}' y='{y}' width='16' height='12' fill='#2FB7B0'/><rect x='{x}' y='{y}' width='16' height='12' fill='url(#wv)'/>", 16);
+        Key("water lift", "<rect x='{x}' y='{y}' width='16' height='12' fill='#ffd400' stroke='#000'/>", 16);
         Key("air tunnel", "<rect x='{x}' y='{y}' width='16' height='12' fill='#bff6ff' stroke='#35c4d6'/>", 16);
         Key("bridge / aqueduct", "<rect x='{x}' y='{y}' width='16' height='12' fill='#8a5a2b'/>", 16);
         Key("siren pool", "<ellipse cx='{x}' cy='{y}' rx='7' ry='5' fill='#2FB7B0' stroke='#333'/>", 8);

@@ -26,7 +26,9 @@ public static class Main2
                     try { layout = new LayoutGenerator(maxRebases: 80).Generate(zone * 10 + v, spec.Graph, spec.Groups, new RandomSeed(seed), null, cts.Token); } catch (Exception ex) { Console.WriteLine($"  gen {seed}: {ex.GetType().Name} {ex.Message}"); }
                     if (layout == null) { Console.WriteLine($"  seed {seed}: no layout"); continue; }
                     if (!Check.AllRulesOk(layout, out var why)) { Console.WriteLine($"  seed {seed} rejected: {why}"); continue; }
-                    found = new GZone(layout, spec, $"Z{zone}-{spec.Variant}", seed);
+                    var gz = new GZone(layout, spec, $"Z{zone}-{spec.Variant}", seed);
+                    var bad = gz.Violation(); if (bad != null) { Console.WriteLine($"  seed {seed} rejected: {bad}"); continue; }
+                    found = gz;
                 }
                 string id = $"Z{zone}-{"ABCD"[v]}";
                 if (found == null) { Console.WriteLine($"{id}: FAILED after {tries} seeds"); continue; }
