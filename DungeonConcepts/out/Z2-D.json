@@ -1,0 +1,1049 @@
+{
+  "id": "Z2-D",
+  "zone": 2,
+  "seed": 2307,
+  "cellStuds": 24,
+  "note": "x = east, z = south, in studs from the top-left of the layout. Rooms are entered through their south door. y = floor height in studs (relative to zone start).",
+  "size": {
+    "widthStuds": 264,
+    "depthStuds": 912
+  },
+  "rooms": [
+    {
+      "id": "Uid(0, 0, 0)",
+      "name": "Z2 Start",
+      "type": "start",
+      "template": "Start 3x3",
+      "x": 144,
+      "z": 840,
+      "widthStuds": 72,
+      "depthStuds": 72,
+      "floorYEntry": 0,
+      "floorYExit": 0,
+      "rampSlope": 0,
+      "cells": [
+        {
+          "x": 144,
+          "z": 840
+        },
+        {
+          "x": 168,
+          "z": 840
+        },
+        {
+          "x": 192,
+          "z": 840
+        },
+        {
+          "x": 144,
+          "z": 864
+        },
+        {
+          "x": 168,
+          "z": 864
+        },
+        {
+          "x": 192,
+          "z": 864
+        },
+        {
+          "x": 144,
+          "z": 888
+        },
+        {
+          "x": 168,
+          "z": 888
+        },
+        {
+          "x": 192,
+          "z": 888
+        }
+      ]
+    },
+    {
+      "id": "Uid(0, 1, 1)",
+      "name": "Z2 Trail S-1",
+      "type": "trail",
+      "template": "Trail jog W2",
+      "x": 120,
+      "z": 768,
+      "widthStuds": 72,
+      "depthStuds": 72,
+      "floorYEntry": 0,
+      "floorYExit": 0,
+      "rampSlope": 0,
+      "cells": [
+        {
+          "x": 120,
+          "z": 768
+        },
+        {
+          "x": 120,
+          "z": 792
+        },
+        {
+          "x": 144,
+          "z": 792
+        },
+        {
+          "x": 168,
+          "z": 792
+        },
+        {
+          "x": 168,
+          "z": 816
+        }
+      ]
+    },
+    {
+      "id": "Uid(1, 0, 0)",
+      "name": "Z2 Fight 1",
+      "type": "arena",
+      "template": "Arena 4x4",
+      "x": 72,
+      "z": 672,
+      "widthStuds": 96,
+      "depthStuds": 96,
+      "floorYEntry": 0,
+      "floorYExit": 0,
+      "rampSlope": 0,
+      "cells": [
+        {
+          "x": 72,
+          "z": 672
+        },
+        {
+          "x": 96,
+          "z": 672
+        },
+        {
+          "x": 120,
+          "z": 672
+        },
+        {
+          "x": 144,
+          "z": 672
+        },
+        {
+          "x": 72,
+          "z": 696
+        },
+        {
+          "x": 96,
+          "z": 696
+        },
+        {
+          "x": 120,
+          "z": 696
+        },
+        {
+          "x": 144,
+          "z": 696
+        },
+        {
+          "x": 72,
+          "z": 720
+        },
+        {
+          "x": 96,
+          "z": 720
+        },
+        {
+          "x": 120,
+          "z": 720
+        },
+        {
+          "x": 144,
+          "z": 720
+        },
+        {
+          "x": 72,
+          "z": 744
+        },
+        {
+          "x": 96,
+          "z": 744
+        },
+        {
+          "x": 120,
+          "z": 744
+        },
+        {
+          "x": 144,
+          "z": 744
+        }
+      ]
+    },
+    {
+      "id": "Uid(1, 2, 1)",
+      "name": "Z2 Trail 1-2",
+      "type": "trail",
+      "template": "Trail straight 3",
+      "x": 144,
+      "z": 600,
+      "widthStuds": 24,
+      "depthStuds": 72,
+      "floorYEntry": 0,
+      "floorYExit": 10,
+      "rampSlope": 0.139,
+      "cells": [
+        {
+          "x": 144,
+          "z": 600
+        },
+        {
+          "x": 144,
+          "z": 624
+        },
+        {
+          "x": 144,
+          "z": 648
+        }
+      ]
+    },
+    {
+      "id": "Uid(2, 0, 0)",
+      "name": "Z2 Fight 2",
+      "type": "arena",
+      "template": "Arena 4x5",
+      "x": 96,
+      "z": 504,
+      "widthStuds": 120,
+      "depthStuds": 96,
+      "floorYEntry": 10,
+      "floorYExit": 10,
+      "rampSlope": 0,
+      "cells": [
+        {
+          "x": 96,
+          "z": 504
+        },
+        {
+          "x": 120,
+          "z": 504
+        },
+        {
+          "x": 144,
+          "z": 504
+        },
+        {
+          "x": 168,
+          "z": 504
+        },
+        {
+          "x": 192,
+          "z": 504
+        },
+        {
+          "x": 96,
+          "z": 528
+        },
+        {
+          "x": 120,
+          "z": 528
+        },
+        {
+          "x": 144,
+          "z": 528
+        },
+        {
+          "x": 168,
+          "z": 528
+        },
+        {
+          "x": 192,
+          "z": 528
+        },
+        {
+          "x": 96,
+          "z": 552
+        },
+        {
+          "x": 120,
+          "z": 552
+        },
+        {
+          "x": 144,
+          "z": 552
+        },
+        {
+          "x": 168,
+          "z": 552
+        },
+        {
+          "x": 192,
+          "z": 552
+        },
+        {
+          "x": 96,
+          "z": 576
+        },
+        {
+          "x": 120,
+          "z": 576
+        },
+        {
+          "x": 144,
+          "z": 576
+        },
+        {
+          "x": 168,
+          "z": 576
+        },
+        {
+          "x": 192,
+          "z": 576
+        }
+      ]
+    },
+    {
+      "id": "Uid(2, 3, 1)",
+      "name": "Z2 Trail 2-3",
+      "type": "trail",
+      "template": "Trail straight 3",
+      "x": 192,
+      "z": 432,
+      "widthStuds": 24,
+      "depthStuds": 72,
+      "floorYEntry": 10,
+      "floorYExit": 20,
+      "rampSlope": 0.139,
+      "cells": [
+        {
+          "x": 192,
+          "z": 432
+        },
+        {
+          "x": 192,
+          "z": 456
+        },
+        {
+          "x": 192,
+          "z": 480
+        }
+      ]
+    },
+    {
+      "id": "Uid(3, 0, 0)",
+      "name": "Z2 Fight 3",
+      "type": "arena",
+      "template": "Arena 3x5",
+      "x": 144,
+      "z": 360,
+      "widthStuds": 120,
+      "depthStuds": 72,
+      "floorYEntry": 20,
+      "floorYExit": 20,
+      "rampSlope": 0,
+      "cells": [
+        {
+          "x": 144,
+          "z": 360
+        },
+        {
+          "x": 168,
+          "z": 360
+        },
+        {
+          "x": 192,
+          "z": 360
+        },
+        {
+          "x": 216,
+          "z": 360
+        },
+        {
+          "x": 240,
+          "z": 360
+        },
+        {
+          "x": 144,
+          "z": 384
+        },
+        {
+          "x": 168,
+          "z": 384
+        },
+        {
+          "x": 192,
+          "z": 384
+        },
+        {
+          "x": 216,
+          "z": 384
+        },
+        {
+          "x": 240,
+          "z": 384
+        },
+        {
+          "x": 144,
+          "z": 408
+        },
+        {
+          "x": 168,
+          "z": 408
+        },
+        {
+          "x": 192,
+          "z": 408
+        },
+        {
+          "x": 216,
+          "z": 408
+        },
+        {
+          "x": 240,
+          "z": 408
+        }
+      ]
+    },
+    {
+      "id": "Uid(3, 4, 1)",
+      "name": "Z2 Trail 3-4",
+      "type": "trail",
+      "template": "Trail jog W4",
+      "x": 48,
+      "z": 264,
+      "widthStuds": 120,
+      "depthStuds": 96,
+      "floorYEntry": 20,
+      "floorYExit": 20,
+      "rampSlope": 0,
+      "cells": [
+        {
+          "x": 48,
+          "z": 264
+        },
+        {
+          "x": 48,
+          "z": 288
+        },
+        {
+          "x": 72,
+          "z": 288
+        },
+        {
+          "x": 96,
+          "z": 288
+        },
+        {
+          "x": 120,
+          "z": 288
+        },
+        {
+          "x": 144,
+          "z": 288
+        },
+        {
+          "x": 144,
+          "z": 312
+        },
+        {
+          "x": 144,
+          "z": 336
+        }
+      ]
+    },
+    {
+      "id": "Uid(4, 0, 0)",
+      "name": "Z2 Fight 4",
+      "type": "arena",
+      "template": "Arena 4x5",
+      "x": 0,
+      "z": 168,
+      "widthStuds": 120,
+      "depthStuds": 96,
+      "floorYEntry": 20,
+      "floorYExit": 20,
+      "rampSlope": 0,
+      "cells": [
+        {
+          "x": 0,
+          "z": 168
+        },
+        {
+          "x": 24,
+          "z": 168
+        },
+        {
+          "x": 48,
+          "z": 168
+        },
+        {
+          "x": 72,
+          "z": 168
+        },
+        {
+          "x": 96,
+          "z": 168
+        },
+        {
+          "x": 0,
+          "z": 192
+        },
+        {
+          "x": 24,
+          "z": 192
+        },
+        {
+          "x": 48,
+          "z": 192
+        },
+        {
+          "x": 72,
+          "z": 192
+        },
+        {
+          "x": 96,
+          "z": 192
+        },
+        {
+          "x": 0,
+          "z": 216
+        },
+        {
+          "x": 24,
+          "z": 216
+        },
+        {
+          "x": 48,
+          "z": 216
+        },
+        {
+          "x": 72,
+          "z": 216
+        },
+        {
+          "x": 96,
+          "z": 216
+        },
+        {
+          "x": 0,
+          "z": 240
+        },
+        {
+          "x": 24,
+          "z": 240
+        },
+        {
+          "x": 48,
+          "z": 240
+        },
+        {
+          "x": 72,
+          "z": 240
+        },
+        {
+          "x": 96,
+          "z": 240
+        }
+      ]
+    },
+    {
+      "id": "Uid(4, 5, 1)",
+      "name": "Z2 Trail 4-Exit",
+      "type": "trail",
+      "template": "Trail jog E5",
+      "x": 96,
+      "z": 96,
+      "widthStuds": 144,
+      "depthStuds": 72,
+      "floorYEntry": 20,
+      "floorYExit": 30,
+      "rampSlope": 0.052,
+      "cells": [
+        {
+          "x": 216,
+          "z": 96
+        },
+        {
+          "x": 96,
+          "z": 120
+        },
+        {
+          "x": 120,
+          "z": 120
+        },
+        {
+          "x": 144,
+          "z": 120
+        },
+        {
+          "x": 168,
+          "z": 120
+        },
+        {
+          "x": 192,
+          "z": 120
+        },
+        {
+          "x": 216,
+          "z": 120
+        },
+        {
+          "x": 96,
+          "z": 144
+        }
+      ]
+    },
+    {
+      "id": "Uid(5, 0, 0)",
+      "name": "Z2 Exit pad",
+      "type": "exit",
+      "template": "Exit pad 3x3",
+      "x": 192,
+      "z": 24,
+      "widthStuds": 72,
+      "depthStuds": 72,
+      "floorYEntry": 30,
+      "floorYExit": 30,
+      "rampSlope": 0,
+      "cells": [
+        {
+          "x": 192,
+          "z": 24
+        },
+        {
+          "x": 216,
+          "z": 24
+        },
+        {
+          "x": 240,
+          "z": 24
+        },
+        {
+          "x": 192,
+          "z": 48
+        },
+        {
+          "x": 216,
+          "z": 48
+        },
+        {
+          "x": 240,
+          "z": 48
+        },
+        {
+          "x": 192,
+          "z": 72
+        },
+        {
+          "x": 216,
+          "z": 72
+        },
+        {
+          "x": 240,
+          "z": 72
+        }
+      ]
+    },
+    {
+      "id": "Uid(4, 11, 1)",
+      "name": "Z2 Trail to Optional",
+      "type": "trail",
+      "template": "Trail straight 3",
+      "x": 48,
+      "z": 96,
+      "widthStuds": 24,
+      "depthStuds": 72,
+      "floorYEntry": 20,
+      "floorYExit": 28,
+      "rampSlope": 0.111,
+      "cells": [
+        {
+          "x": 48,
+          "z": 96
+        },
+        {
+          "x": 48,
+          "z": 120
+        },
+        {
+          "x": 48,
+          "z": 144
+        }
+      ]
+    },
+    {
+      "id": "Uid(11, 0, 0)",
+      "name": "Z2 Optional (off Fight 4)",
+      "type": "optional",
+      "template": "Optional 4x4",
+      "x": 0,
+      "z": 0,
+      "widthStuds": 96,
+      "depthStuds": 96,
+      "floorYEntry": 28,
+      "floorYExit": 28,
+      "rampSlope": 0,
+      "cells": [
+        {
+          "x": 0,
+          "z": 0
+        },
+        {
+          "x": 24,
+          "z": 0
+        },
+        {
+          "x": 48,
+          "z": 0
+        },
+        {
+          "x": 72,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "z": 24
+        },
+        {
+          "x": 24,
+          "z": 24
+        },
+        {
+          "x": 48,
+          "z": 24
+        },
+        {
+          "x": 72,
+          "z": 24
+        },
+        {
+          "x": 0,
+          "z": 48
+        },
+        {
+          "x": 24,
+          "z": 48
+        },
+        {
+          "x": 48,
+          "z": 48
+        },
+        {
+          "x": 72,
+          "z": 48
+        },
+        {
+          "x": 0,
+          "z": 72
+        },
+        {
+          "x": 24,
+          "z": 72
+        },
+        {
+          "x": 48,
+          "z": 72
+        },
+        {
+          "x": 72,
+          "z": 72
+        }
+      ]
+    },
+    {
+      "id": "Uid(1, 10, 1)",
+      "name": "Z2 Trail to Secret",
+      "type": "secret-trail",
+      "template": "Trail jog W2",
+      "x": 24,
+      "z": 600,
+      "widthStuds": 72,
+      "depthStuds": 72,
+      "floorYEntry": 0,
+      "floorYExit": 6,
+      "rampSlope": 0.05,
+      "cells": [
+        {
+          "x": 24,
+          "z": 600
+        },
+        {
+          "x": 24,
+          "z": 624
+        },
+        {
+          "x": 48,
+          "z": 624
+        },
+        {
+          "x": 72,
+          "z": 624
+        },
+        {
+          "x": 72,
+          "z": 648
+        }
+      ]
+    },
+    {
+      "id": "Uid(10, 0, 0)",
+      "name": "Z2 Secret (off Fight 1)",
+      "type": "secret",
+      "template": "Secret 3x3",
+      "x": 0,
+      "z": 528,
+      "widthStuds": 72,
+      "depthStuds": 72,
+      "floorYEntry": 6,
+      "floorYExit": 6,
+      "rampSlope": 0,
+      "cells": [
+        {
+          "x": 0,
+          "z": 528
+        },
+        {
+          "x": 24,
+          "z": 528
+        },
+        {
+          "x": 48,
+          "z": 528
+        },
+        {
+          "x": 0,
+          "z": 552
+        },
+        {
+          "x": 24,
+          "z": 552
+        },
+        {
+          "x": 48,
+          "z": 552
+        },
+        {
+          "x": 0,
+          "z": 576
+        },
+        {
+          "x": 24,
+          "z": 576
+        },
+        {
+          "x": 48,
+          "z": 576
+        }
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "from": "Uid(0, 0, 0)",
+      "to": "Uid(0, 1, 1)",
+      "kind": "open",
+      "fromPoint": {
+        "x": 180,
+        "z": 840,
+        "side": "North"
+      },
+      "toPoint": {
+        "x": 180,
+        "z": 840,
+        "side": "South"
+      }
+    },
+    {
+      "from": "Uid(0, 1, 1)",
+      "to": "Uid(1, 0, 0)",
+      "kind": "gate-in",
+      "fromPoint": {
+        "x": 132,
+        "z": 768,
+        "side": "North"
+      },
+      "toPoint": {
+        "x": 132,
+        "z": 768,
+        "side": "South"
+      }
+    },
+    {
+      "from": "Uid(1, 0, 0)",
+      "to": "Uid(1, 2, 1)",
+      "kind": "gate-out",
+      "fromPoint": {
+        "x": 156,
+        "z": 672,
+        "side": "North"
+      },
+      "toPoint": {
+        "x": 156,
+        "z": 672,
+        "side": "South"
+      }
+    },
+    {
+      "from": "Uid(1, 2, 1)",
+      "to": "Uid(2, 0, 0)",
+      "kind": "gate-in",
+      "fromPoint": {
+        "x": 156,
+        "z": 600,
+        "side": "North"
+      },
+      "toPoint": {
+        "x": 156,
+        "z": 600,
+        "side": "South"
+      }
+    },
+    {
+      "from": "Uid(2, 0, 0)",
+      "to": "Uid(2, 3, 1)",
+      "kind": "gate-out",
+      "fromPoint": {
+        "x": 204,
+        "z": 504,
+        "side": "North"
+      },
+      "toPoint": {
+        "x": 204,
+        "z": 504,
+        "side": "South"
+      }
+    },
+    {
+      "from": "Uid(2, 3, 1)",
+      "to": "Uid(3, 0, 0)",
+      "kind": "gate-in",
+      "fromPoint": {
+        "x": 204,
+        "z": 432,
+        "side": "North"
+      },
+      "toPoint": {
+        "x": 204,
+        "z": 432,
+        "side": "South"
+      }
+    },
+    {
+      "from": "Uid(3, 0, 0)",
+      "to": "Uid(3, 4, 1)",
+      "kind": "gate-out",
+      "fromPoint": {
+        "x": 156,
+        "z": 360,
+        "side": "North"
+      },
+      "toPoint": {
+        "x": 156,
+        "z": 360,
+        "side": "South"
+      }
+    },
+    {
+      "from": "Uid(3, 4, 1)",
+      "to": "Uid(4, 0, 0)",
+      "kind": "gate-in",
+      "fromPoint": {
+        "x": 60,
+        "z": 264,
+        "side": "North"
+      },
+      "toPoint": {
+        "x": 60,
+        "z": 264,
+        "side": "South"
+      }
+    },
+    {
+      "from": "Uid(4, 0, 0)",
+      "to": "Uid(4, 5, 1)",
+      "kind": "gate-out",
+      "fromPoint": {
+        "x": 108,
+        "z": 168,
+        "side": "North"
+      },
+      "toPoint": {
+        "x": 108,
+        "z": 168,
+        "side": "South"
+      }
+    },
+    {
+      "from": "Uid(4, 5, 1)",
+      "to": "Uid(5, 0, 0)",
+      "kind": "open",
+      "fromPoint": {
+        "x": 228,
+        "z": 96,
+        "side": "North"
+      },
+      "toPoint": {
+        "x": 228,
+        "z": 96,
+        "side": "South"
+      }
+    },
+    {
+      "from": "Uid(4, 0, 0)",
+      "to": "Uid(4, 11, 1)",
+      "kind": "gate-out",
+      "fromPoint": {
+        "x": 60,
+        "z": 168,
+        "side": "North"
+      },
+      "toPoint": {
+        "x": 60,
+        "z": 168,
+        "side": "South"
+      }
+    },
+    {
+      "from": "Uid(4, 11, 1)",
+      "to": "Uid(11, 0, 0)",
+      "kind": "open",
+      "fromPoint": {
+        "x": 60,
+        "z": 96,
+        "side": "North"
+      },
+      "toPoint": {
+        "x": 60,
+        "z": 96,
+        "side": "South"
+      }
+    },
+    {
+      "from": "Uid(1, 0, 0)",
+      "to": "Uid(1, 10, 1)",
+      "kind": "secret",
+      "fromPoint": {
+        "x": 84,
+        "z": 672,
+        "side": "North"
+      },
+      "toPoint": {
+        "x": 84,
+        "z": 672,
+        "side": "South"
+      }
+    },
+    {
+      "from": "Uid(1, 10, 1)",
+      "to": "Uid(10, 0, 0)",
+      "kind": "secret",
+      "fromPoint": {
+        "x": 36,
+        "z": 600,
+        "side": "North"
+      },
+      "toPoint": {
+        "x": 36,
+        "z": 600,
+        "side": "South"
+      }
+    }
+  ],
+  "start": "Uid(0, 0, 0)",
+  "exit": "Uid(5, 0, 0)",
+  "boss": null
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "Z1-A",
+    "zone": 1,
+    "seed": 1001,
+    "rooms": 13
+  },
+  {
+    "id": "Z1-B",
+    "zone": 1,
+    "seed": 1103,
+    "rooms": 15
+  },
+  {
+    "id": "Z1-C",
+    "zone": 1,
+    "seed": 1205,
+    "rooms": 13
+  },
+  {
+    "id": "Z1-D",
+    "zone": 1,
+    "seed": 1302,
+    "rooms": 15
+  },
+  {
+    "id": "Z2-A",
+    "zone": 2,
+    "seed": 2001,
+    "rooms": 13
+  },
+  {
+    "id": "Z2-B",
+    "zone": 2,
+    "seed": 2101,
+    "rooms": 15
+  },
+  {
+    "id": "Z2-C",
+    "zone": 2,
+    "seed": 2204,
+    "rooms": 13
+  },
+  {
+    "id": "Z2-D",
+    "zone": 2,
+    "seed": 2307,
+    "rooms": 15
+  },
+  {
+    "id": "Z3-A",
+    "zone": 3,
+    "seed": 3001,
+    "rooms": 13
+  },
+  {
+    "id": "Z3-B",
+    "zone": 3,
+    "seed": 3102,
+    "rooms": 15
+  },
+  {
+    "id": "Z3-C",
+    "zone": 3,
+    "seed": 3201,
+    "rooms": 13
+  },
+  {
+    "id": "Z3-D",
+    "zone": 3,
+    "seed": 3302,
+    "rooms": 15
+  }
+]
