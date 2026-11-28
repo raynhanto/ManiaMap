@@ -14,3 +14,4 @@ Run: `export PATH=$HOME/.dotnet:$PATH; dotnet run -c Release -- dungeons out-dun
 | 5 | Stormspire | done: rec + alt per zone, all checks pass | out-dungeons/05-stormspire/05-stormspire-sheet.png |
 | 6 | Rimeback Peaks | done: rec + alt per zone, all checks pass | out-dungeons/06-rimeback-peaks/06-rimeback-peaks-sheet.png |
 | 7 | Duneglass Ruins | done: rec + alt per zone, all checks pass | out-dungeons/07-duneglass-ruins/07-duneglass-ruins-sheet.png |
+| 8 | Crystal Depths | done: rec + alt per zone, all checks pass | out-dungeons/08-crystal-depths/08-crystal-depths-sheet.png |
