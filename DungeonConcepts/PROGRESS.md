@@ -16,3 +16,4 @@ Run: `export PATH=$HOME/.dotnet:$PATH; dotnet run -c Release -- dungeons out-dun
 | 7 | Duneglass Ruins | done: rec + alt per zone, all checks pass | out-dungeons/07-duneglass-ruins/07-duneglass-ruins-sheet.png |
 | 8 | Crystal Depths | done: rec + alt per zone, all checks pass | out-dungeons/08-crystal-depths/08-crystal-depths-sheet.png |
 | 9 | Abyssal Rift | done: rec + alt per zone, all checks pass | out-dungeons/09-abyssal-rift/09-abyssal-rift-sheet.png |
+| 10 | Eclipse Citadel | done: rec + alt per zone, all checks pass | out-dungeons/10-eclipse-citadel/10-eclipse-citadel-sheet.png |
