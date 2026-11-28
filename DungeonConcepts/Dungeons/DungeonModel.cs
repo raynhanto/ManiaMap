@@ -25,6 +25,7 @@ public class DungeonDef
     public string Bg = "#2A3A44", BgLabel = "solid rock between areas";
     public List<ZoneDef> Zones = new();
     public bool PlaceholderNames;
+    public double RouteMin = 950, RouteMax = 1350; // walking route per zone, studs
 }
 
 public static class Builder

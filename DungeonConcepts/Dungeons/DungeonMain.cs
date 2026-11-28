@@ -9,7 +9,6 @@ namespace Dungeons;
 
 public static class DungeonMain
 {
-    const double RouteMin = 950, RouteMax = 1350;
 
     // dotnet run -c Release -- dungeons <outRoot> [key|all]
     public static void Run(string[] a)
@@ -37,8 +36,8 @@ public static class DungeonMain
     static (GZone, string) Make(DungeonDef d, int zi, bool alt)
     {
         var why = new Dictionary<string, int>(); void W(string k) => why[k] = why.GetValueOrDefault(k) + 1;
-        GZone best = null; double bestOff = double.MaxValue; int start = (alt ? 5000 : 1000) + d.Number * 100 + zi * 10000;
-        for (int seed = start; seed < start + 1200; seed++)
+        double RouteMin = d.RouteMin, RouteMax = d.RouteMax; GZone best = null; double bestOff = double.MaxValue; int start = (alt ? 5000 : 1000) + d.Number * 100 + zi * 10000;
+        for (int seed = start; seed < start + 4000; seed++)
         {
             if (seed >= start + 300 && best != null) break;
             var spec = Builder.Build(d, zi, alt, seed);
@@ -48,7 +47,7 @@ public static class DungeonMain
             if (layout == null) { W("no layout"); continue; }
             if (!Check.AllRulesOk(layout, out var cw)) { W(cw); continue; }
             var gz = new GZone(layout, spec, $"Z{zi + 1}-{(alt ? "Alt" : "Rec")}", seed);
-            if (gz.Violation() != null) { W("40-stud gap"); continue; }
+            var vio = gz.Violation(); if (vio != null) { W(vio.StartsWith("trail touches") ? "trail touches itself" : "40-stud gap"); continue; }
             if (gz.RouteLen >= RouteMin && gz.RouteLen <= RouteMax) return (gz, "");
             double off = Math.Min(Math.Abs(gz.RouteLen - RouteMin), Math.Abs(gz.RouteLen - RouteMax));
             if (off < bestOff) { bestOff = off; best = gz; }

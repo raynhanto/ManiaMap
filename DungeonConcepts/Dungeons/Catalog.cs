@@ -35,12 +35,12 @@ public static class Catalog
     // ---------------- 2 Sunken Grotto (concept doc + owner rules of 23 Nov; trails halved 28 Nov) ----------------
     static DungeonDef Grotto()
     {
-        var d = new DungeonDef { Number = 2, Key = "02-sunken-grotto", Name = "Sunken Grotto", Theme = "Flooded sea caves", Boss = "Drowned Hydra", MiniBoss = "Coral Crusher", Hazards = "Shallow water slows, deep eel lanes, rising tide", Twist = "Tide: faster in water; Sporeling pops leave a slowing puddle", Bg = "#1b5767", BgLabel = "deep water around everything", Source = "docs/DUNGEON-SUNKEN-GROTTO-CONCEPT.md + owner rules 23 Nov (no spiral, no stacked levels)" };
+        var d = new DungeonDef { Number = 2, Key = "02-sunken-grotto", Name = "Sunken Grotto", Theme = "Flooded sea caves", Boss = "Drowned Hydra", MiniBoss = "Coral Crusher", Hazards = "Shallow water slows, deep eel lanes, rising tide", Twist = "Tide: faster in water; Sporeling pops leave a slowing puddle", Bg = "#1b5767", BgLabel = "deep water around everything", Source = "docs/DUNGEON-SUNKEN-GROTTO-CONCEPT.md + owner rules 23 Nov (no spiral, no stacked levels)", RouteMin = 1650, RouteMax = 2100 };
         var z1 = new ZoneDef
         {
             Title = "Drained Caves (Sunlit Grotto)", Feel = "bright upper caves open to the sky, quays, small waterfalls", Interaction = "open 3 sluice valves; each drains the flooded trail ahead, the third drains the Sluice Chamber basin", StartY = 96,
             Rooms = new() { S("1-01 Harbour Steps"), A("1-02 Tidepool Cave", "Tide Mosslings + Tide Sporelings", "hazard:shallow puddles slow 15%"), J("Shell Fork"), A("1-03 Valve Gallery", "Tide Warriors + Eel Lurker lane", "interact:Sluice valve 1 (hold 3 s)", "hazard:eel lane (west wall)"), A("1-04 Kelp Grotto", "Tide Warriors + Tide Sporelings", "interact:Sluice valve 2"), new R("1-05 Sluice Chamber", "event", "2 waves while valve 3 is held", new[] { "interact:Sluice valve 3 (hold 10 s)", "drain" }, "Arena5", 12) },
-            Trails = new() { new T(7, 12, "Trail A (Quay Stair)", new[] { "decor:siren pools (pair)", "hazard:eel hole" }), new T(5, 12, "Trail B1 (Sea Stair)", new[] { "decor:siren pools (pair)" }), new T(5, 0, "Trail B2"), new T(7, 0, "Trail C", new[] { "decor:siren pools (pair)" }, "flooded,gated:flooded until valve 1"), new T(5, 0, "Trail D", null, "flooded,gated:flooded until valve 2") },
+            Trails = new() { new T(11, 12, "Trail A (Quay Stair)", new[] { "decor:siren pools (pair)", "hazard:eel hole" }), new T(8, 12, "Trail B1 (Sea Stair)", new[] { "decor:siren pools (pair)" }), new T(9, 0, "Trail B2"), new T(11, 0, "Trail C", new[] { "decor:siren pools (pair)" }, "flooded,gated:flooded until valve 1"), new T(8, 0, "Trail D", null, "flooded,gated:flooded until valve 2") },
             Sides = new() { Sec(2, "1-S1 Hermit's Nook"), Opt(1, "Shell Shrine (extra)", "Tide Mosslings guard a shell chest") },
             AltSides = new() { Sec(2, "1-S1 Hermit's Nook") },
         };
@@ -48,40 +48,40 @@ public static class Catalog
         {
             Title = "Pearl Shrine (Drowned Town)", Feel = "drowned harbour town, coral, pink and aqua glow", Interaction = "water machines: ride the water lift down, take the Tide Lens, defend the shrine through the Rising Tide (3 steps)", StartY = 72,
             Rooms = new() { S("2-01 Drained Hall"), A("2-02 Coral Plaza (in a pit)", "Tide Warriors + Reef Guard intro"), J("Cascade Rim", "decor:waterfall view"), A("2-03 Plunge Pool Landing", "Pearl Sirens on perch rocks + Tide Warriors", "decor:plunge pool", "decor:siren perch rocks"), A("2-04 Lens Vault", "ambush from the floor drains", "interact:Tide Lens (lift it to start)"), Ev("2-05 Pearl Shrine", "Rising Tide: 3 steps of Tide Warriors", "interact:Pearl Shrine (has HP)", "miniboss:Coral Crusher", "hazard:outer ring floods each step") },
-            Trails = new() { new T(8, 24, "Grand Stair"), new T(5, 0, "Trail F", new[] { "decor:siren pools (pair)" }), new T(7, 12, "Cascade Stair", new[] { "decor:waterfall beside the stair", "decor:siren pools (pair)" }), new T(3, 12, "Water lift", null, "lift"), new T(4, 0, "Shrine Walk") },
+            Trails = new() { new T(14, 24, "Grand Stair"), new T(10, 0, "Trail F", new[] { "decor:siren pools (pair)" }), new T(12, 12, "Cascade Stair", new[] { "decor:waterfall beside the stair", "decor:siren pools (pair)" }), new T(3, 12, "Water lift", null, "lift"), new T(10, 0, "Shrine Walk") },
             Sides = new() { Sec(2, "2-S1 Pearl Diver's Grave") },
-            AltSides = new() { Sec(2, "2-S1 Pearl Diver's Grave"), Opt(4, "Coral Garden (extra)", "Reef Guard + Tide Oracle") },
+            AltSides = new() { Sec(2, "2-S1 Pearl Diver's Grave") }, // extra Coral Garden dropped 28 Nov: with longer trails it always touched another room
         };
         var z3 = new ZoneDef
         {
             Title = "Shipwreck Halls (Siren Deep)", Feel = "air-filled hall under the sea, broken wreck, deep blue light", Interaction = "light siren lanterns (hold 2 s, calm circle blocks Siren Song) and free 3 trapped divers", StartY = 24,
             Rooms = new() { S("3-01 Hull Breach"), A("3-02 Cargo Hold", "Pearl Siren intro + Tide Warriors", "interact:2 siren lanterns", "decor:hull-hole pools"), A("3-03 Captain's Deck", "Reef Guard + Tide Oracle + Tide Warriors", "interact:Diver 1 (2 s)"), A("3-04 Flooded Gun Deck", "Eel Lurkers + Tide Warriors", "interact:Diver 2", "hazard:deep eel lanes"), new R("3-05 Siren Hall (Keel Gate)", "arena", "Siren Queen calls Tide Warriors every 15 s", new[] { "interact:Diver 3 + 3 siren lanterns", "elite:Siren Queen" }), B("B-01 Hydra Lair", "Drowned Hydra", "interact:4 tide valves") },
-            Trails = new() { new T(4, 12, "Trail H (ship stairs)"), new T(3, 0, "Trail I", new[] { "interact:siren lantern" }), new T(6, 12, "Trail J (Chain Bridge)", null, "bridge"), new T(3, 0, "Trail K", new[] { "decor:siren pools (pair)", "interact:siren lantern" }), new T(4, 12, "Glass Way (air tunnel)", null, "glass") },
+            Trails = new() { new T(8, 12, "Trail H (ship stairs)"), new T(8, 0, "Trail I", new[] { "interact:siren lantern" }), new T(10, 12, "Trail J (Chain Bridge)", null, "bridge"), new T(8, 0, "Trail K", new[] { "decor:siren pools (pair)", "interact:siren lantern" }), new T(8, 12, "Glass Way (air tunnel)", null, "glass") },
             Sides = new() { Opt(2, "3-T1 Captain's Strongbox", "elite guard", "elite:Strongbox guard"), Opt(1, "Diver's Stash (extra)", "Tide Warriors") },
             AltSides = new() { Opt(2, "3-T1 Captain's Strongbox", "elite guard", "elite:Strongbox guard") },
         };
         d.Zones.AddRange(new[] { z1, z2, z3 });
-        d.Notes = "Picked from the revised 23 Nov set: zone 1 = candidate B's side rooms (Hermit's Nook + extra Shell Shrine), zone 2 = candidate A's (Pearl Diver's Grave only), zone 3 = candidate B's (Strongbox + extra Diver's Stash). Trails are half as long, so every trail shape was re-rolled: these are new maps with the same rooms, not the old pictures shortened. Coral Plaza no longer has the aqueduct; the spiral is a stair beside the waterfall plus a short water lift.";
+        d.Notes = "Picked from the revised 23 Nov set: zone 1 = candidate B's side rooms (Hermit's Nook + extra Shell Shrine), zone 2 = candidate A's (Pearl Diver's Grave only), zone 3 = candidate B's (Strongbox + extra Diver's Stash). Trails were halved on 28 Nov, then lengthened again the same day so each zone is as long as Mossgate / Ember Forge (owner: same or longer); every trail shape was re-rolled: these are new maps with the same rooms, not the old pictures shortened. Coral Plaza no longer has the aqueduct; the spiral is a stair beside the waterfall plus a short water lift.";
         return d;
     }
 
     // ---------------- 4 Bone Barrows (sheet room tables of 20 Nov + Notion v1 names for starts/secrets/treasure) ----------------
     static DungeonDef Barrows()
     {
-        var d = new DungeonDef { Number = 4, Key = "04-bone-barrows", Name = "Bone Barrows", Theme = "Haunted burial mounds under a grey sky", Boss = "The Barrow King", MiniBoss = "Grave Knight", Hazards = "Curse zones (healing -50% inside) until each seal breaks; mist", Twist = "Grave: hits lower healing received by 10% for 3 s", Bg = "#3a3f47", BgLabel = "grey mist, burial mounds and rock between areas", Source = "Sheet Maps tab room tables (DEC-064) + Notion 'Bone Barrows: Level Design v1'" };
+        var d = new DungeonDef { Number = 4, Key = "04-bone-barrows", Name = "Bone Barrows", Theme = "Haunted burial mounds under a grey sky", Boss = "The Barrow King", MiniBoss = "Grave Knight", Hazards = "Curse zones (healing -50% inside) until each seal breaks; mist", Twist = "Grave: hits lower healing received by 10% for 3 s", Bg = "#3a3f47", BgLabel = "grey mist, burial mounds and rock between areas", Source = "Sheet Maps tab room tables (DEC-064) + Notion 'Bone Barrows: Level Design v1'", RouteMin = 1650, RouteMax = 2100 };
         d.Zones.Add(Z("Barrow Fields", "grey mist over burial mounds, crooked grave lanterns", "light the 4 grave lanterns (stand 3 s; lit circle stops curse zones and Rattlebone reassembly)", 72,
             new[] { S("1-01 Barrow Gate"), A("1-02 Mist Gate", "GH:4 | GH:3 GRB:1", "hazard:mist: enemies seen within 40 studs"), A("1-03 Lantern Row", "GRB:2 GH:2 | GLS:2", "interact:Grave lantern 1", "interact:Grave lantern 2"), A("1-04 Sunken Mounds", "GBR:2 GH:3 | CW:1 GRB:1", "hazard:curse zone"), A("1-05 Lantern Hill", "GSG:1 GRB:2 | GLS:1 GBC:1 GH:2", "interact:Grave lantern 3", "interact:Grave lantern 4") },
-            new[] { 6, 6, 6, 6 }, new[] { 12, 0, 12, 0 },
+            new[] { 12, 12, 12, 12 }, new[] { 12, 0, 12, 0 },
             new[] { Opt(2, "1-T1 Gravedigger's Shed", "guarded chest"), Sec(3, "1-S1 Hollow Stump Cellar") },
             new[] { Sec(2, "1-S1 Hollow Stump Cellar") }, trailHazard: "curse pool beside the trail"));
         d.Zones.Add(Z("Ossuary", "halls of stacked bones, bone piles, curse pools", "smash the bone heaps (each raises a Rattlebone every 10 s until smashed)", 48,
             new[] { S("2-01 Ossuary Landing"), A("2-02 Bone Gallery", "GBC:1 GRB:2 | GH:3 GLS:1"), A("2-03b Skull Gallery", "Ghouls + Grave Lantern Shades (placeholder)"), Ev("2-04 Ossuary", "GH:5 | GRB:3 GLS:1 | CW:1 GBC:1 GH:3 | GKN:1 GRB:2", "interact:6 bone heaps (3 hits each)", "miniboss:Grave Knight") },
-            new[] { 8, 8, 8 }, new[] { 12, 0, 12 },
+            new[] { 18, 18, 18 }, new[] { 12, 0, 12 },
             new[] { Opt(1, "2-03 Charnel Vault", "CW:1 GSG:1 | GBR:2 GH:2") },
             new[] { Opt(1, "2-03 Charnel Vault", "CW:1 GSG:1 | GBR:2 GH:2"), Opt(2, "2-T1 Skull Vault", "light 3 skull lamps in 10 s") }));
         d.Zones.Add(Z("Royal Tombs", "long royal tombs, banners, sarcophagi, purple seal runes", "break the 3 cursed seals (crystal with HP; immune while a Bonebinder lives)", 24,
             new[] { S("3-01 Royal Stair"), A("3-02 Tomb Stair", "GSG:1 GRB:2 | GLS:2 GH:2", "hazard:curse zone"), A("3-03 Seal of Bones", "GBC:1 GH:3 | CW:1 GBR:1", "interact:Cursed seal 1"), A("3-04 Seal of Ash", "GRB:3 GSG:1 | GLS:1 CW:1 GH:2", "interact:Cursed seal 2"), A("3-05 Royal Gate", "GH:4 GRB:2 | GBC:1 GSG:1 GLS:1", "interact:Cursed seal 3"), B("B-01 Throne Hall", "The Barrow King", "interact:4 spirit lanterns") },
-            new[] { 4, 3, 4, 3, 4 }, new[] { 12, 0, 12, 0, 12 },
+            new[] { 9, 8, 9, 8, 9 }, new[] { 12, 0, 12, 0, 12 },
             new[] { Opt(2, "3-T1 Royal Treasury", "elite guard", "elite:Barrow Shieldbearer"), Sec(3, "3-S1 Queen's Burial Niche") },
             new[] { Sec(2, "3-S1 Queen's Burial Niche") }));
         d.Notes = "Room names and waves are the sheet's (newer than Notion). '2-03b Skull Gallery' comes from the Notion v1 page so zone 2 has three fights before the event; the sheet has no wave table for it.";

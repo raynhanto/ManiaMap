@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Independent re-check of exported layouts (does not reuse the generator's code).
-Usage: python3 check-layouts.py out-dungeons/<key>   (or several dirs). Exit code 1 on any failure."""
+Usage: python3 check-layouts.py [--route MIN MAX] out-dungeons/<key>   (or several dirs; default route 950-1350). Exit code 1 on any failure."""
 import json, glob, math, sys
 CELL = 24
 fails = 0
-for d in sys.argv[1:]:
+args = sys.argv[1:]; RMIN, RMAX = 950, 1350
+if args[:1] == ['--route']: RMIN, RMAX = float(args[1]), float(args[2]); args = args[3:]
+for d in args:
     for f in sorted(glob.glob(d + '/Z*.json')):
         j = json.load(open(f)); probs = []
         parts = [p for p in j['parts'] if p['walkable'] and not p['overlay']]
@@ -31,6 +33,13 @@ for d in sys.argv[1:]:
             if p['type'] in ('arena', 'event'):
                 xs = [c['x'] for c in p['cells']]; zs = [c['z'] for c in p['cells']]
                 if max(xs) - min(xs) + CELL > 140 or max(zs) - min(zs) + CELL > 140: probs.append('arena too big: ' + p['name'])
+        # a trail may not bend back beside itself (U-turn with one cell between the legs)
+        for p in parts:
+            if 'trail' in p['type']:
+                cs = p['cells']
+                for a in range(len(cs)):
+                    for b in range(a + 3, len(cs)):
+                        if abs(cs[a]['x'] - cs[b]['x']) + abs(cs[a]['z'] - cs[b]['z']) <= 2 * CELL: probs.append('trail touches itself: ' + p['name'])
         # one-way down + slopes (lifts exempt)
         pts = [(q['distance'], q['y']) for r in j['routeProfile'] for q in r['points']]
         for (d0, y0), (d1, y1) in zip(pts, pts[1:]):
@@ -42,7 +51,7 @@ for d in sys.argv[1:]:
         for dr in j['doors']:
             if {dr['fromPoint']['side'], dr['toPoint']['side']} != {'North', 'South'}: probs.append('door not north/south: %s' % dr['kind'])
         L = j.get('routeLengthStuds', 0)
-        if not (950 <= L <= 1350): probs.append('route %d studs (want about 1000-1300)' % L)
+        if not (RMIN <= L <= RMAX): probs.append('route %d studs (want %d-%d)' % (L, RMIN, RMAX))
         if not j.get('autorunGuide'): probs.append('no AutoRun guide points')
         print('%-40s route %5d  min gap %4d  %s' % (f[-40:], L, mind if mind < 1e9 else -1, 'OK' if not probs else 'FAIL: ' + '; '.join(sorted(set(probs)))))
         fails += bool(probs)

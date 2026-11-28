@@ -282,6 +282,11 @@ public class GZone
     // (monsters on a lower level must never see or reach players on an upper level). Returns null when fine.
     public string Violation()
     {
+        // a trail may not bend back beside itself (no U-turns with only one cell of rock between the legs, no knots or coils)
+        foreach (var p in Parts.Where(p => !p.Overlay && p.Walkable && p.Type.Contains("trail")))
+            for (int i = 0; i < p.Cells.Count; i++)
+                for (int j = i + 3; j < p.Cells.Count; j++)
+                    if (Math.Abs(p.Cells[i].R - p.Cells[j].R) + Math.Abs(p.Cells[i].C - p.Cells[j].C) <= 2) return "trail touches itself: " + p.Name;
         var cells = new List<(string part, int idx, GCell c, string room)>();
         foreach (var p in Parts.Where(p => !p.Overlay && p.Walkable))
             for (int i = 0; i < p.Cells.Count; i++) cells.Add((p.Name, i, p.Cells[i], p.RoomId));

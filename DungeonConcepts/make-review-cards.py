@@ -44,9 +44,12 @@ def load(key, z):
 
 def geometry(d):
     cells = {}  # (x,z) -> part index
+    order = {}  # trail cell -> its place along the trail (cells are listed in walking order)
     for i, p in enumerate(d["parts"]):
         if not p.get("walkable", True): continue
-        for c in p["cells"]: cells[(c["x"], c["z"])] = i
+        for k, c in enumerate(p["cells"]):
+            cells[(c["x"], c["z"])] = i
+            if "trail" in p["type"]: order[(c["x"], c["z"])] = k
     doors = {}
     for dr in d["doors"]:
         fp = dr["fromPoint"]; doors[(fp["x"], fp["z"])] = dr
@@ -58,7 +61,10 @@ def geometry(d):
             (x - C, z, (x, z, x, z + C), (x, z + 12)),
             (x + C, z, (x + C, z, x + C, z + C), (x + C, z + 12))):
             j = cells.get((nx, nz))
-            if j == i: continue
+            if j == i:
+                # a trail that bends back beside itself: wall between its two legs
+                if (x, z) in order and abs(order[(x, z)] - order[(nx, nz)]) > 1: walls.append((ax, az, bx, bz))
+                continue
             if j is not None and mid in doors: continue  # doorway between two parts
             if j is not None and mid not in doors:
                 walls.append((ax, az, bx, bz)); continue
@@ -171,12 +177,13 @@ class Card:
                         sc_ = 0
                         sc_ += 4 * sum(1 for gx, gy in s.gpts if abs(qx - gx) < rr + 16 and abs(qy - gy) < rr + 16)
                         sc_ += 3 * sum(1 for ox, oy in s.mons if abs(qx - ox) < rr + 34 and abs(qy - oy) < rr + 34)
-                        if not (bx0 + rr + 6 <= qx <= bx1 - rr - 6 and by0 + rr + 6 <= qy <= by1 - rr - 30): sc_ += 20
+                        if not (bx0 <= qx <= bx1 and by0 <= qy <= by1): sc_ += 20
+                        elif not (bx0 + rr <= qx <= bx1 - rr and by0 + rr <= qy <= by1 - rr): sc_ += 2
                         return sc_
                     if bad(px, py):
                         best = (bad(px, py), 0, 0)
-                        for dx in (0, -50, 50, -90, 90):
-                            for dy in (0, 50, -50, 90, -90):
+                        for dx in (0, -40, 40, -70, 70):
+                            for dy in (0, 40, -40, 70, -70):
                                 b = bad(px + dx, py + dy) + (abs(dx) + abs(dy)) / 1000
                                 if b < best[0]: best = (b, dx, dy)
                         px += best[1]; py += best[2]

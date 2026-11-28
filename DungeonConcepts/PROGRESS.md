@@ -12,6 +12,15 @@ Dungeons 5-10 stay on paper for later updates. Phase 1 builds path, side walls, 
 Review cards for 2 and 4 (recommended layout only): `out-dungeons/<key>/review/` = `overview.png` + `Z1-card.png`..`Z3-card.png`,
 made with `python3 make-review-cards.py 02-sunken-grotto 04-bone-barrows`.
 
+**Length (owner, 28 Nov evening): phase-1 maps must be the same length as the game's maps or longer.**
+In-game routes per zone: Mossgate about 1,630 studs, Ember Forge about 1,970 (Lantern Hollow, 1 zone, about 1,080).
+Sunken Grotto and Bone Barrows now use 1,650-2,100 studs per zone (`RouteMin/RouteMax` in Catalog.cs):
+Grotto recommended 1,776 / 1,704 / 1,656 (5,136 in all); Barrows 1,752 / 1,800 / 1,896 (5,448). Check with
+`python3 -I check-layouts.py --route 1650 2100 out-dungeons/<key>`. New rule in the generator and the check:
+a trail may not U-turn beside itself (one cell of rock between its legs). Grotto zone 2 alternate lost the extra
+Coral Garden room (with the longer trails it always touched another room).
+Dungeons 5-10 still have the old short routes and 16 of their 36 layouts break the new U-turn rule: regenerate them when they come back.
+
 Update 28 Nov (late): all 8 regenerated after fixing the 40-stud gap check (diagonal corners) and lowering zone heights so boss floors end at y-12; 48/48 layouts pass `check-layouts.py`.
 
 | # | Dungeon | Status | Sheet |
