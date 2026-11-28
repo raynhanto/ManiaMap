@@ -36,20 +36,24 @@ public static class DungeonMain
 
     static (GZone, string) Make(DungeonDef d, int zi, bool alt)
     {
+        var why = new Dictionary<string, int>(); void W(string k) => why[k] = why.GetValueOrDefault(k) + 1;
         GZone best = null; double bestOff = double.MaxValue; int start = (alt ? 5000 : 1000) + d.Number * 100 + zi * 10000;
-        for (int seed = start; seed < start + 300; seed++)
+        for (int seed = start; seed < start + 1200; seed++)
         {
+            if (seed >= start + 300 && best != null) break;
             var spec = Builder.Build(d, zi, alt, seed);
             Layout layout = null;
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
             try { layout = new LayoutGenerator(maxRebases: 80).Generate(seed, spec.Graph, spec.Groups, new RandomSeed(seed), null, cts.Token); } catch { }
-            if (layout == null || !Check.AllRulesOk(layout, out _)) continue;
+            if (layout == null) { W("no layout"); continue; }
+            if (!Check.AllRulesOk(layout, out var cw)) { W(cw); continue; }
             var gz = new GZone(layout, spec, $"Z{zi + 1}-{(alt ? "Alt" : "Rec")}", seed);
-            if (gz.Violation() != null) continue;
+            if (gz.Violation() != null) { W("40-stud gap"); continue; }
             if (gz.RouteLen >= RouteMin && gz.RouteLen <= RouteMax) return (gz, "");
             double off = Math.Min(Math.Abs(gz.RouteLen - RouteMin), Math.Abs(gz.RouteLen - RouteMax));
             if (off < bestOff) { bestOff = off; best = gz; }
         }
+        if (best == null) Console.WriteLine("   rejections: " + string.Join(", ", why.Select(k => $"{k.Key} x{k.Value}")));
         return (best, best == null ? "" : $"(route outside {RouteMin}-{RouteMax})");
     }
 
@@ -64,6 +68,7 @@ public static class DungeonMain
         if (d.PlaceholderNames) sb.AppendLine("**Placeholders:** room names are from the Notion v1 page; the monster lists per room are placeholders (the sheet has no room tables for this dungeon yet).");
         if (!string.IsNullOrEmpty(d.Notes)) sb.AppendLine($"Notes: {d.Notes}");
         sb.AppendLine();
+        sb.AppendLine("Monster codes are the sheet's (e.g. GH = Ghoul, GRB = Grave Rattlebone); waves are separated by /.");
         sb.AppendLine("Picture: `" + d.Key + "-sheet.png` (top row = recommended zones 1-3, bottom row = alternates; each with its side view). JSON per zone: `Z<n>-Rec.json` / `Z<n>-Alt.json`.");
         sb.AppendLine();
         foreach (var (zone, alt, gz, flag) in made.Where(m => !m.alt))
@@ -84,7 +89,7 @@ public static class DungeonMain
                 var n = spec.Nodes[id];
                 var feats = string.Join("; ", n.Feat.Where(f => !f.StartsWith("group:") && f != "pad").Select(f => f.Replace("interact:", "").Replace("hazard:", "hazard: ").Replace("elite:", "elite: ").Replace("miniboss:", "mini-boss: ").Replace("boss:", "boss: ").Replace("decor:", "")));
                 if (n.Feat.Contains("pad")) feats += (feats.Length > 0 ? "; " : "") + "exit pad";
-                sb.AppendLine($"| {k++} | {n.Name} | {n.Type} | {n.Y}{(n.ExitY != null ? $" (basin {n.ExitY})" : "")} | {n.Monsters} | {feats} |");
+                sb.AppendLine($"| {k++} | {n.Name} | {n.Type} | {n.Y}{(n.ExitY != null ? $" (basin {n.ExitY})" : "")} | {n.Monsters.Replace("|", "/")} | {feats} |");
                 var e = spec.Edges.FirstOrDefault(x => x.From == id && spec.MainRoute.Contains(x.To));
                 if (e != null)
                 {
@@ -96,7 +101,7 @@ public static class DungeonMain
                 }
             }
             foreach (var n in spec.Nodes.Values.Where(n => n.Id >= 10))
-                sb.AppendLine($"| side | {n.Name} (off {spec.Nodes[spec.Edges.First(x => x.To == n.Id).From].Name}) | {n.Type} | {n.Y} | {n.Monsters} | {string.Join("; ", n.Feat.Where(f => !f.StartsWith("group:")).Select(f => f.Split(':', 2).Last()))} |");
+                sb.AppendLine($"| side | {n.Name} (off {spec.Nodes[spec.Edges.First(x => x.To == n.Id).From].Name}) | {n.Type} | {n.Y} | {n.Monsters.Replace("|", "/")} | {string.Join("; ", n.Feat.Where(f => !f.StartsWith("group:")).Select(f => f.Split(':', 2).Last()))} |");
             var feats2 = gz.Parts.SelectMany(p => p.Feats).ToList();
             sb.AppendLine();
             sb.AppendLine($"Monster zones: {feats2.Count(f => f.Kind == "group")} room groups, {feats2.Count(f => f.Kind == "pack")} trail packs (one about every 60 studs), {feats2.Count(f => f.Kind == "elite")} elite, {feats2.Count(f => f.Kind == "miniboss")} mini-boss, {feats2.Count(f => f.Kind == "boss")} boss.");
@@ -108,3 +113,4 @@ public static class DungeonMain
         return sb.ToString();
     }
 }
+

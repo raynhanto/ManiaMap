@@ -81,7 +81,7 @@ public static class Catalog
             new[] { Opt(1, "2-03 Charnel Vault", "CW:1 GSG:1 | GBR:2 GH:2"), Opt(2, "2-T1 Skull Vault", "light 3 skull lamps in 10 s") }));
         d.Zones.Add(Z("Royal Tombs", "long royal tombs, banners, sarcophagi, purple seal runes", "break the 3 cursed seals (crystal with HP; immune while a Bonebinder lives)", 12,
             new[] { S("3-01 Royal Stair"), A("3-02 Tomb Stair", "GSG:1 GRB:2 | GLS:2 GH:2", "hazard:curse zone"), A("3-03 Seal of Bones", "GBC:1 GH:3 | CW:1 GBR:1", "interact:Cursed seal 1"), A("3-04 Seal of Ash", "GRB:3 GSG:1 | GLS:1 CW:1 GH:2", "interact:Cursed seal 2"), A("3-05 Royal Gate", "GH:4 GRB:2 | GBC:1 GSG:1 GLS:1", "interact:Cursed seal 3"), B("B-01 Throne Hall", "The Barrow King", "interact:4 spirit lanterns") },
-            new[] { 5, 4, 4, 4, 4 }, new[] { 12, 0, 12, 0, 12 },
+            new[] { 4, 3, 4, 3, 4 }, new[] { 12, 0, 12, 0, 12 },
             new[] { Opt(2, "3-T1 Royal Treasury", "elite guard", "elite:Barrow Shieldbearer"), Sec(3, "3-S1 Queen's Burial Niche") },
             new[] { Sec(2, "3-S1 Queen's Burial Niche") }));
         d.Notes = "Room names and waves are the sheet's (newer than Notion). 'Skull Gallery' comes from the Notion v1 page so zone 2 has three fights before the event; the sheet has no wave table for it.";
@@ -105,7 +105,7 @@ public static class Catalog
             trailHazard: "wind gust lane", flags: new() { [0] = "bridge", [1] = "bridge", [2] = "bridge" }));
         d.Zones.Add(Z("Spire Crown", "crown of lightning rods, wind lanes", "ground the 4 lightning rods (stand on the rod plate 4 s)", 12,
             new[] { S("3-01 Crown Stair"), A("3-02 Crown Gallery", "SSG:1 SLS:2 | SML:3", "hazard:ungrounded rods strike every 12 s"), A("3-03 West Rod Terrace", "SW:1 HP:3 | SMM:1 SSS:2", "interact:Lightning rod 1", "interact:Lightning rod 2"), A("3-04 East Rod Terrace", "SFO:1 SLS:1 | SSG:1 SML:2 HP:2", "interact:Lightning rod 3", "interact:Lightning rod 4", "elite:Storm Overseer"), A("3-05 Sky Gate", "SML:3 SW:1 | SSS:2 SMM:1 | HP:4 SLS:1"), B("B-01 Eye of the Storm", "Storm Roc", "interact:4 lightning rods at the edges") },
-            new[] { 5, 4, 4, 4, 4 }, new[] { 12, 0, 12, 0, 12 },
+            new[] { 4, 3, 4, 3, 4 }, new[] { 12, 0, 12, 0, 12 },
             new[] { Opt(2, "3-T1 Thunder Vault", "elite guard", "elite:Thunder Elemental"), Sec(3, "3-S1 Lightning Archive") },
             new[] { Sec(2, "3-S1 Lightning Archive") }));
         d.Notes = "HEIGHT CONFLICT: a sky tower naturally climbs UP (the lift rises), but the standing rule is one-way step-DOWNS, so these layouts descend. If the owner wants the tower to climb, the same layouts can be flipped to one-way step-ups (still no stacking). Zone 2 bridges are straight decks across open air (no room under them).";
@@ -126,7 +126,7 @@ public static class Catalog
     static ZoneDef Z2(string title, string feel, string inter, string[] n, string[] mon, string[][] f, string mini, Side[] sides, Side[] alt, string hazard)
         => Z(title, feel, inter, 36, new[] { S(n[0]), A(n[1], mon[0], f[0]), A(n[2], mon[1], f[1]), Ev(n[3], mon[2], f[2].Concat(new[] { "miniboss:" + mini }).ToArray()) }, new[] { 8, 8, 8 }, new[] { 12, 0, 12 }, sides, alt, trailHazard: hazard);
     static ZoneDef Z3(string title, string feel, string inter, string[] n, string[] mon, string[][] f, string bossRoom, string boss, string[] bossF, string opt, string elite, string sec, string hazard)
-        => Z(title, feel, inter, 12, new[] { S(n[0]), A(n[1], mon[0], f[0]), A(n[2], mon[1], f[1]), A(n[3], mon[2], f[2]), A(n[4], mon[3], f[3]), B(bossRoom, boss, bossF) }, new[] { 5, 4, 4, 4, 4 }, new[] { 12, 0, 12, 0, 12 },
+        => Z(title, feel, inter, 12, new[] { S(n[0]), A(n[1], mon[0], f[0]), A(n[2], mon[1], f[1]), A(n[3], mon[2], f[2]), A(n[4], mon[3], f[3]), B(bossRoom, boss, bossF) }, new[] { 4, 3, 4, 3, 4 }, new[] { 12, 0, 12, 0, 12 },
             new[] { Opt(2, opt, "elite guard", "elite:" + elite), Sec(3, sec) }, new[] { Sec(2, sec) }, trailHazard: hazard);
     static string[] I(string s) => new[] { "interact:" + s };
     static string[] HZ(string s) => new[] { "hazard:" + s };

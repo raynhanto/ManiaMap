@@ -10,3 +10,4 @@ Run: `export PATH=$HOME/.dotnet:$PATH; dotnet run -c Release -- dungeons out-dun
 | # | Dungeon | Status | Sheet |
 |---|---|---|---|
 | 2 | Sunken Grotto | done: rec + alt per zone, all checks pass | out-dungeons/02-sunken-grotto/02-sunken-grotto-sheet.png |
+| 4 | Bone Barrows | done: rec + alt per zone, all checks pass | out-dungeons/04-bone-barrows/04-bone-barrows-sheet.png |

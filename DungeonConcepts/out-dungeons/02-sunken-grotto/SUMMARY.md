@@ -5,6 +5,7 @@ Hazards: Shallow water slows, deep eel lanes, rising tide.
 Source: docs/DUNGEON-SUNKEN-GROTTO-CONCEPT.md + owner rules 23 Nov (no spiral, no stacked levels).
 Notes: Picked from the revised 23 Nov set: zone 1 = candidate B's side rooms (Hermit's Nook + extra Shell Shrine), zone 2 = candidate A's (Pearl Diver's Grave only), zone 3 = candidate B's (Strongbox + extra Diver's Stash). Trails are half as long, so every trail shape was re-rolled: these are new maps with the same rooms, not the old pictures shortened. Coral Plaza no longer has the aqueduct; the spiral is a stair beside the waterfall plus a short water lift.
 
+Monster codes are the sheet's (e.g. GH = Ghoul, GRB = Grave Rattlebone); waves are separated by /.
 Picture: `02-sunken-grotto-sheet.png` (top row = recommended zones 1-3, bottom row = alternates; each with its side view). JSON per zone: `Z<n>-Rec.json` / `Z<n>-Alt.json`.
 
 ## Zone 1: Drained Caves (Sunlit Grotto)
