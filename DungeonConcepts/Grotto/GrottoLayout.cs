@@ -291,8 +291,9 @@ public class GZone
             for (int j = i + 1; j < cells.Count; j++)
             {
                 var a = cells[i]; var b = cells[j];
-                double dist = Math.Sqrt(Math.Pow(a.c.R - b.c.R, 2) + Math.Pow(a.c.C - b.c.C, 2)) * S;
-                if (dist - S >= 40) continue; // gap between cell edges, not centres
+                double gx = Math.Max(0, Math.Abs(a.c.C - b.c.C) * S - S), gz = Math.Max(0, Math.Abs(a.c.R - b.c.R) * S - S);
+                double dist = Math.Sqrt(gx * gx + gz * gz) + S; // nearest edge/corner gap = dist - S
+                if (dist - S >= 40) continue;
                 if (Math.Abs(a.c.H - b.c.H) <= 6) continue;
                 if (a.room == b.room && (a.c.Kind == "basin" || b.c.Kind == "basin")) continue; // the draining basin is part of its room
                 if (a.part == b.part && Math.Abs(a.idx - b.idx) <= 4) continue;

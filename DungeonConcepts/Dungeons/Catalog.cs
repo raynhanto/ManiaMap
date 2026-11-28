@@ -39,7 +39,7 @@ public static class Catalog
         var z1 = new ZoneDef
         {
             Title = "Drained Caves (Sunlit Grotto)", Feel = "bright upper caves open to the sky, quays, small waterfalls", Interaction = "open 3 sluice valves; each drains the flooded trail ahead, the third drains the Sluice Chamber basin", StartY = 96,
-            Rooms = new() { S("1-01 Harbour Steps"), A("1-02 Tidepool Cave", "Tide Mosslings + Tide Sporelings", "hazard:shallow puddles slow 15%"), J("Shell Fork"), A("1-03 Valve Gallery", "Tide Warriors + Eel Lurker lane", "interact:Sluice valve 1 (hold 3 s)", "hazard:eel lane (west wall)"), A("1-04 Kelp Grotto", "Tide Warriors + Tide Sporelings", "interact:Sluice valve 2"), new R("1-05 Sluice Chamber", "event", "2 waves while valve 3 is held", new[] { "interact:Sluice valve 3 (hold 10 s)", "drain", "elite:Reef Guard" }, "Arena5", 12) },
+            Rooms = new() { S("1-01 Harbour Steps"), A("1-02 Tidepool Cave", "Tide Mosslings + Tide Sporelings", "hazard:shallow puddles slow 15%"), J("Shell Fork"), A("1-03 Valve Gallery", "Tide Warriors + Eel Lurker lane", "interact:Sluice valve 1 (hold 3 s)", "hazard:eel lane (west wall)"), A("1-04 Kelp Grotto", "Tide Warriors + Tide Sporelings", "interact:Sluice valve 2"), new R("1-05 Sluice Chamber", "event", "2 waves while valve 3 is held", new[] { "interact:Sluice valve 3 (hold 10 s)", "drain" }, "Arena5", 12) },
             Trails = new() { new T(7, 12, "Trail A (Quay Stair)", new[] { "decor:siren pools (pair)", "hazard:eel hole" }), new T(5, 12, "Trail B1 (Sea Stair)", new[] { "decor:siren pools (pair)" }), new T(5, 0, "Trail B2"), new T(7, 0, "Trail C", new[] { "decor:siren pools (pair)" }, "flooded,gated:flooded until valve 1"), new T(5, 0, "Trail D", null, "flooded,gated:flooded until valve 2") },
             Sides = new() { Sec(2, "1-S1 Hermit's Nook"), Opt(1, "Shell Shrine (extra)", "Tide Mosslings guard a shell chest") },
             AltSides = new() { Sec(2, "1-S1 Hermit's Nook") },
@@ -69,22 +69,22 @@ public static class Catalog
     static DungeonDef Barrows()
     {
         var d = new DungeonDef { Number = 4, Key = "04-bone-barrows", Name = "Bone Barrows", Theme = "Haunted burial mounds under a grey sky", Boss = "The Barrow King", MiniBoss = "Grave Knight", Hazards = "Curse zones (healing -50% inside) until each seal breaks; mist", Twist = "Grave: hits lower healing received by 10% for 3 s", Bg = "#3a3f47", BgLabel = "grey mist, burial mounds and rock between areas", Source = "Sheet Maps tab room tables (DEC-064) + Notion 'Bone Barrows: Level Design v1'" };
-        d.Zones.Add(Z("Barrow Fields", "grey mist over burial mounds, crooked grave lanterns", "light the 4 grave lanterns (stand 3 s; lit circle stops curse zones and Rattlebone reassembly)", 60,
+        d.Zones.Add(Z("Barrow Fields", "grey mist over burial mounds, crooked grave lanterns", "light the 4 grave lanterns (stand 3 s; lit circle stops curse zones and Rattlebone reassembly)", 72,
             new[] { S("1-01 Barrow Gate"), A("1-02 Mist Gate", "GH:4 | GH:3 GRB:1", "hazard:mist: enemies seen within 40 studs"), A("1-03 Lantern Row", "GRB:2 GH:2 | GLS:2", "interact:Grave lantern 1", "interact:Grave lantern 2"), A("1-04 Sunken Mounds", "GBR:2 GH:3 | CW:1 GRB:1", "hazard:curse zone"), A("1-05 Lantern Hill", "GSG:1 GRB:2 | GLS:1 GBC:1 GH:2", "interact:Grave lantern 3", "interact:Grave lantern 4") },
             new[] { 6, 6, 6, 6 }, new[] { 12, 0, 12, 0 },
             new[] { Opt(2, "1-T1 Gravedigger's Shed", "guarded chest"), Sec(3, "1-S1 Hollow Stump Cellar") },
             new[] { Sec(2, "1-S1 Hollow Stump Cellar") }, trailHazard: "curse pool beside the trail"));
-        d.Zones.Add(Z("Ossuary", "halls of stacked bones, bone piles, curse pools", "smash the bone heaps (each raises a Rattlebone every 10 s until smashed)", 36,
-            new[] { S("2-01 Ossuary Landing"), A("2-02 Bone Gallery", "GBC:1 GRB:2 | GH:3 GLS:1"), A("Skull Gallery (Notion v1 room; no sheet wave table)", "Ghouls + Grave Lantern Shades (placeholder)"), Ev("2-04 Ossuary", "GH:5 | GRB:3 GLS:1 | CW:1 GBC:1 GH:3 | GKN:1 GRB:2", "interact:6 bone heaps (3 hits each)", "miniboss:Grave Knight") },
+        d.Zones.Add(Z("Ossuary", "halls of stacked bones, bone piles, curse pools", "smash the bone heaps (each raises a Rattlebone every 10 s until smashed)", 48,
+            new[] { S("2-01 Ossuary Landing"), A("2-02 Bone Gallery", "GBC:1 GRB:2 | GH:3 GLS:1"), A("2-03b Skull Gallery", "Ghouls + Grave Lantern Shades (placeholder)"), Ev("2-04 Ossuary", "GH:5 | GRB:3 GLS:1 | CW:1 GBC:1 GH:3 | GKN:1 GRB:2", "interact:6 bone heaps (3 hits each)", "miniboss:Grave Knight") },
             new[] { 8, 8, 8 }, new[] { 12, 0, 12 },
             new[] { Opt(1, "2-03 Charnel Vault", "CW:1 GSG:1 | GBR:2 GH:2") },
             new[] { Opt(1, "2-03 Charnel Vault", "CW:1 GSG:1 | GBR:2 GH:2"), Opt(2, "2-T1 Skull Vault", "light 3 skull lamps in 10 s") }));
-        d.Zones.Add(Z("Royal Tombs", "long royal tombs, banners, sarcophagi, purple seal runes", "break the 3 cursed seals (crystal with HP; immune while a Bonebinder lives)", 12,
+        d.Zones.Add(Z("Royal Tombs", "long royal tombs, banners, sarcophagi, purple seal runes", "break the 3 cursed seals (crystal with HP; immune while a Bonebinder lives)", 24,
             new[] { S("3-01 Royal Stair"), A("3-02 Tomb Stair", "GSG:1 GRB:2 | GLS:2 GH:2", "hazard:curse zone"), A("3-03 Seal of Bones", "GBC:1 GH:3 | CW:1 GBR:1", "interact:Cursed seal 1"), A("3-04 Seal of Ash", "GRB:3 GSG:1 | GLS:1 CW:1 GH:2", "interact:Cursed seal 2"), A("3-05 Royal Gate", "GH:4 GRB:2 | GBC:1 GSG:1 GLS:1", "interact:Cursed seal 3"), B("B-01 Throne Hall", "The Barrow King", "interact:4 spirit lanterns") },
             new[] { 4, 3, 4, 3, 4 }, new[] { 12, 0, 12, 0, 12 },
             new[] { Opt(2, "3-T1 Royal Treasury", "elite guard", "elite:Barrow Shieldbearer"), Sec(3, "3-S1 Queen's Burial Niche") },
             new[] { Sec(2, "3-S1 Queen's Burial Niche") }));
-        d.Notes = "Room names and waves are the sheet's (newer than Notion). 'Skull Gallery' comes from the Notion v1 page so zone 2 has three fights before the event; the sheet has no wave table for it.";
+        d.Notes = "Room names and waves are the sheet's (newer than Notion). '2-03b Skull Gallery' comes from the Notion v1 page so zone 2 has three fights before the event; the sheet has no wave table for it.";
         return d;
     }
 
@@ -92,18 +92,18 @@ public static class Catalog
     static DungeonDef Storm()
     {
         var d = new DungeonDef { Number = 5, Key = "05-stormspire", Name = "Stormspire", Theme = "Lightning-struck sky tower", Boss = "Storm Roc", MiniBoss = "Gale Matron", Hazards = "Lightning strike circles, wind gusts push 6 studs (railings, no fall death)", Twist = "Storm: hits arc a small shock to the nearest other player", Bg = "#3b4a63", BgLabel = "open sky and cloud below (railings everywhere)", Source = "Sheet Maps tab room tables (DEC-064) + Notion 'Stormspire: Level Design v1'" };
-        d.Zones.Add(Z("Lower Spire", "cracked brass dynamos, storm coils, tower base", "charge the 3 storm coils (stand within 6 studs for 6 s) to start the lift", 60,
+        d.Zones.Add(Z("Lower Spire", "cracked brass dynamos, storm coils, tower base", "charge the 3 storm coils (stand within 6 studs for 6 s) to start the lift", 72,
             new[] { S("1-01 Foyer Landing"), A("1-02 Spire Foot", "SML:3 HP:2 | SSS:2", "hazard:lightning circles every 10 s"), A("1-03 Coil Hall", "SSG:1 SML:2 | SMM:1 SLS:1", "interact:Storm coil 1"), A("1-04 Cable Stair", "HP:4 | SW:1 SML:2", "hazard:harpy dives"), A("1-05 Twin Coils", "SSG:1 SSS:2 | HP:3 SW:1 | SMM:1 SML:2", "interact:Storm coil 2", "interact:Storm coil 3 + lift") },
             new[] { 6, 6, 6, 6 }, new[] { 12, 0, 12, 0 },
             new[] { Opt(2, "1-T1 Lightning Cache", "guarded chest"), Sec(3, "1-S1 Rooftop Nook") },
             new[] { Sec(3, "1-S1 Rooftop Nook") }, trailHazard: "lightning circle"));
-        d.Zones.Add(Z("Wind Bridges", "open wind bridges with rails, sky, harpy roosts", "cross the spans while gusts push (crank the windvane to lower the last span)", 36,
+        d.Zones.Add(Z("Wind Bridges", "open wind bridges with rails, sky, harpy roosts", "cross the spans while gusts push (crank the windvane to lower the last span)", 48,
             new[] { S("2-01 Gate Landing"), A("2-02 First Bridge", "HP:4 SSS:1 | SLS:2", "hazard:gust every 10 s"), A("2-03 Anchor Platform (Notion v1)", "Harpies + Skyhook Warden (placeholder)", "interact:Windvane crank (hold 6 s)"), Ev("2-04 Matron's Perch", "HP:4 | SW:1 SSS:2 | SSG:1 SMM:1 HP:3 | GM:1", "miniboss:Gale Matron", "hazard:gusts on the perch") },
             new[] { 8, 8, 8 }, new[] { 12, 0, 12 },
             new[] { Opt(1, "2-03 Rookery", "SFO:1 SML:2 | HP:3", "elite:Storm Overseer"), Sec(2, "2-S1 Windmill Loft") },
             new[] { Opt(1, "2-03 Rookery", "SFO:1 SML:2 | HP:3", "elite:Storm Overseer") },
             trailHazard: "wind gust lane", flags: new() { [0] = "bridge", [1] = "bridge", [2] = "bridge" }));
-        d.Zones.Add(Z("Spire Crown", "crown of lightning rods, wind lanes", "ground the 4 lightning rods (stand on the rod plate 4 s)", 12,
+        d.Zones.Add(Z("Spire Crown", "crown of lightning rods, wind lanes", "ground the 4 lightning rods (stand on the rod plate 4 s)", 24,
             new[] { S("3-01 Crown Stair"), A("3-02 Crown Gallery", "SSG:1 SLS:2 | SML:3", "hazard:ungrounded rods strike every 12 s"), A("3-03 West Rod Terrace", "SW:1 HP:3 | SMM:1 SSS:2", "interact:Lightning rod 1", "interact:Lightning rod 2"), A("3-04 East Rod Terrace", "SFO:1 SLS:1 | SSG:1 SML:2 HP:2", "interact:Lightning rod 3", "interact:Lightning rod 4", "elite:Storm Overseer"), A("3-05 Sky Gate", "SML:3 SW:1 | SSS:2 SMM:1 | HP:4 SLS:1"), B("B-01 Eye of the Storm", "Storm Roc", "interact:4 lightning rods at the edges") },
             new[] { 4, 3, 4, 3, 4 }, new[] { 12, 0, 12, 0, 12 },
             new[] { Opt(2, "3-T1 Thunder Vault", "elite guard", "elite:Thunder Elemental"), Sec(3, "3-S1 Lightning Archive") },
@@ -120,13 +120,13 @@ public static class Catalog
     }
 
     static ZoneDef Z1(string title, string feel, string inter, string[] n, string[] mon, string[][] f, string sideOpt, string sideSec, string hazard, Dictionary<int, string> gated = null)
-        => Z(title, feel, inter, 60, new[] { S(n[0]), A(n[1], mon[0], f[0]), A(n[2], mon[1], f[1]), A(n[3], mon[2], f[2]), A(n[4], mon[3], f[3]) }, new[] { 6, 6, 6, 6 }, new[] { 12, 0, 12, 0 },
+        => Z(title, feel, inter, 72, new[] { S(n[0]), A(n[1], mon[0], f[0]), A(n[2], mon[1], f[1]), A(n[3], mon[2], f[2]), A(n[4], mon[3], f[3]) }, new[] { 6, 6, 6, 6 }, new[] { 12, 0, 12, 0 },
             sideSec != null ? new[] { Opt(2, sideOpt, "guarded chest"), Sec(3, sideSec) } : new[] { Opt(2, sideOpt, "guarded chest") },
             sideSec != null ? new[] { Sec(2, sideSec) } : new[] { Opt(1, sideOpt, "guarded chest") }, trailHazard: hazard, gated: gated);
     static ZoneDef Z2(string title, string feel, string inter, string[] n, string[] mon, string[][] f, string mini, Side[] sides, Side[] alt, string hazard)
-        => Z(title, feel, inter, 36, new[] { S(n[0]), A(n[1], mon[0], f[0]), A(n[2], mon[1], f[1]), Ev(n[3], mon[2], f[2].Concat(new[] { "miniboss:" + mini }).ToArray()) }, new[] { 8, 8, 8 }, new[] { 12, 0, 12 }, sides, alt, trailHazard: hazard);
+        => Z(title, feel, inter, 48, new[] { S(n[0]), A(n[1], mon[0], f[0]), A(n[2], mon[1], f[1]), Ev(n[3], mon[2], f[2].Concat(new[] { "miniboss:" + mini }).ToArray()) }, new[] { 8, 8, 8 }, new[] { 12, 0, 12 }, sides, alt, trailHazard: hazard);
     static ZoneDef Z3(string title, string feel, string inter, string[] n, string[] mon, string[][] f, string bossRoom, string boss, string[] bossF, string opt, string elite, string sec, string hazard)
-        => Z(title, feel, inter, 12, new[] { S(n[0]), A(n[1], mon[0], f[0]), A(n[2], mon[1], f[1]), A(n[3], mon[2], f[2]), A(n[4], mon[3], f[3]), B(bossRoom, boss, bossF) }, new[] { 4, 3, 4, 3, 4 }, new[] { 12, 0, 12, 0, 12 },
+        => Z(title, feel, inter, 24, new[] { S(n[0]), A(n[1], mon[0], f[0]), A(n[2], mon[1], f[1]), A(n[3], mon[2], f[2]), A(n[4], mon[3], f[3]), B(bossRoom, boss, bossF) }, new[] { 4, 3, 4, 3, 4 }, new[] { 12, 0, 12, 0, 12 },
             new[] { Opt(2, opt, "elite guard", "elite:" + elite), Sec(3, sec) }, new[] { Sec(2, sec) }, trailHazard: hazard);
     static string[] I(string s) => new[] { "interact:" + s };
     static string[] HZ(string s) => new[] { "hazard:" + s };

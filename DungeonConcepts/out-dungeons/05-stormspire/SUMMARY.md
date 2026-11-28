@@ -16,17 +16,17 @@ Alternate: seed 5501, route 1200 studs, side rooms: 1-S1 Rooftop Nook.
 
 | # | Room | Type | Floor y | Monster group | Set pieces |
 |---|---|---|---|---|---|
-| 0 | 1-01 Foyer Landing | start | 60 |  |  |
+| 0 | 1-01 Foyer Landing | start | 72 |  |  |
 |  | -> Trail A | trail | down 12 studs (stairs) | 2 pack(s), 168 studs |  |
-| 1 | 1-02 Spire Foot | arena | 48 | SML:3 HP:2 / SSS:2 | hazard: lightning circles every 10 s |
+| 1 | 1-02 Spire Foot | arena | 60 | SML:3 HP:2 / SSS:2 | hazard: lightning circles every 10 s |
 |  | -> Trail B | trail | flat | 2 pack(s), 144 studs | lightning circle |
-| 2 | 1-03 Coil Hall | arena | 48 | SSG:1 SML:2 / SMM:1 SLS:1 | Storm coil 1 |
+| 2 | 1-03 Coil Hall | arena | 60 | SSG:1 SML:2 / SMM:1 SLS:1 | Storm coil 1 |
 |  | -> Trail C | trail | down 12 studs (stairs) | 2 pack(s), 168 studs |  |
-| 3 | 1-04 Cable Stair | arena | 36 | HP:4 / SW:1 SML:2 | hazard: harpy dives |
+| 3 | 1-04 Cable Stair | arena | 48 | HP:4 / SW:1 SML:2 | hazard: harpy dives |
 |  | -> Trail D | trail | flat | 2 pack(s), 168 studs | lightning circle |
-| 4 | 1-05 Twin Coils | arena | 36 | SSG:1 SSS:2 / HP:3 SW:1 / SMM:1 SML:2 | Storm coil 2; Storm coil 3 + lift; exit pad |
-| side | 1-T1 Lightning Cache (off 1-03 Coil Hall) | optional | 48 | guarded chest |  |
-| side | 1-S1 Rooftop Nook (off 1-04 Cable Stair) | secret | 36 |  |  |
+| 4 | 1-05 Twin Coils | arena | 48 | SSG:1 SSS:2 / HP:3 SW:1 / SMM:1 SML:2 | Storm coil 2; Storm coil 3 + lift; exit pad |
+| side | 1-T1 Lightning Cache (off 1-03 Coil Hall) | optional | 60 | guarded chest |  |
+| side | 1-S1 Rooftop Nook (off 1-04 Cable Stair) | secret | 48 |  |  |
 
 Monster zones: 5 room groups, 9 trail packs (one about every 60 studs), 0 elite, 0 mini-boss, 0 boss.
 Gates: 4 gate-in, 4 gate-out, 2 open, 2 secret. Fight gates seal every doorway of a fight room while it fights, side-room doorways included.
@@ -40,15 +40,15 @@ Alternate: seed 15500, route 1008 studs, side rooms: 2-03 Rookery.
 
 | # | Room | Type | Floor y | Monster group | Set pieces |
 |---|---|---|---|---|---|
-| 0 | 2-01 Gate Landing | start | 36 |  |  |
+| 0 | 2-01 Gate Landing | start | 48 |  |  |
 |  | -> Trail A | trail | down 11 studs (ramp) | 2 pack(s), 168 studs | bridge |
-| 1 | 2-02 First Bridge | arena | 24 | HP:4 SSS:1 / SLS:2 | hazard: gust every 10 s |
+| 1 | 2-02 First Bridge | arena | 36 | HP:4 SSS:1 / SLS:2 | hazard: gust every 10 s |
 |  | -> Trail B | trail | flat | 2 pack(s), 192 studs | bridge; wind gust lane |
-| 2 | 2-03 Anchor Platform (Notion v1) | arena | 24 | Harpies + Skyhook Warden (placeholder) | Windvane crank (hold 6 s) |
+| 2 | 2-03 Anchor Platform (Notion v1) | arena | 36 | Harpies + Skyhook Warden (placeholder) | Windvane crank (hold 6 s) |
 |  | -> Trail C | trail | down 11 studs (ramp) | 3 pack(s), 216 studs | bridge |
-| 3 | 2-04 Matron's Perch | event | 12 | HP:4 / SW:1 SSS:2 / SSG:1 SMM:1 HP:3 / GM:1 | mini-boss:  Gale Matron; hazard: gusts on the perch; exit pad |
-| side | 2-03 Rookery (off 2-02 First Bridge) | optional | 24 | SFO:1 SML:2 / HP:3 | Storm Overseer |
-| side | 2-S1 Windmill Loft (off 2-03 Anchor Platform (Notion v1)) | secret | 24 |  |  |
+| 3 | 2-04 Matron's Perch | event | 24 | HP:4 / SW:1 SSS:2 / SSG:1 SMM:1 HP:3 / GM:1 | mini-boss:  Gale Matron; hazard: gusts on the perch; exit pad |
+| side | 2-03 Rookery (off 2-02 First Bridge) | optional | 36 | SFO:1 SML:2 / HP:3 | Storm Overseer |
+| side | 2-S1 Windmill Loft (off 2-03 Anchor Platform (Notion v1)) | secret | 36 |  |  |
 
 Monster zones: 4 room groups, 8 trail packs (one about every 60 studs), 1 elite, 1 mini-boss, 0 boss.
 Gates: 2 open, 3 gate-in, 3 gate-out, 2 secret. Fight gates seal every doorway of a fight room while it fights, side-room doorways included.
@@ -57,27 +57,27 @@ AutoRun guide: 27 points (15 on the main legs, 2 on the exit leg, 10 on side bra
 ## Zone 3: Spire Crown
 Feel: crown of lightning rods, wind lanes. **Interaction:** ground the 4 lightning rods (stand on the rod plate 4 s).
 
-Recommended: seed 21526, route 1272 studs , 312 x 1176 studs.
+Recommended: seed 21674, route 1296 studs , 336 x 1176 studs.
 Alternate: seed 25535, route 1248 studs, side rooms: 3-S1 Lightning Archive.
 
 | # | Room | Type | Floor y | Monster group | Set pieces |
 |---|---|---|---|---|---|
-| 0 | 3-01 Crown Stair | start | 12 |  |  |
+| 0 | 3-01 Crown Stair | start | 24 |  |  |
 |  | -> Trail A | trail | down 12 studs (stairs) | 1 pack(s), 120 studs |  |
-| 1 | 3-02 Crown Gallery | arena | 0 | SSG:1 SLS:2 / SML:3 | hazard: ungrounded rods strike every 12 s |
-|  | -> Trail B | trail | flat | 0 pack(s), 72 studs |  |
-| 2 | 3-03 West Rod Terrace | arena | 0 | SW:1 HP:3 / SMM:1 SSS:2 | Lightning rod 1; Lightning rod 2 |
+| 1 | 3-02 Crown Gallery | arena | 12 | SSG:1 SLS:2 / SML:3 | hazard: ungrounded rods strike every 12 s |
+|  | -> Trail B | trail | flat | 1 pack(s), 96 studs |  |
+| 2 | 3-03 West Rod Terrace | arena | 12 | SW:1 HP:3 / SMM:1 SSS:2 | Lightning rod 1; Lightning rod 2 |
 |  | -> Trail C | trail | down 12 studs (stairs) | 1 pack(s), 120 studs |  |
-| 3 | 3-04 East Rod Terrace | arena | -12 | SFO:1 SLS:1 / SSG:1 SML:2 HP:2 | Lightning rod 3; Lightning rod 4; elite: Storm Overseer |
-|  | -> Trail D | trail | flat | 0 pack(s), 72 studs |  |
-| 4 | 3-05 Sky Gate | arena | -12 | SML:3 SW:1 / SSS:2 SMM:1 / HP:4 SLS:1 |  |
+| 3 | 3-04 East Rod Terrace | arena | 0 | SFO:1 SLS:1 / SSG:1 SML:2 HP:2 | Lightning rod 3; Lightning rod 4; elite: Storm Overseer |
+|  | -> Trail D | trail | flat | 1 pack(s), 96 studs |  |
+| 4 | 3-05 Sky Gate | arena | 0 | SML:3 SW:1 / SSS:2 SMM:1 / HP:4 SLS:1 |  |
 |  | -> Trail E | trail | down 12 studs (stairs) | 1 pack(s), 120 studs |  |
-| 5 | B-01 Eye of the Storm | boss | -24 |  | boss: Storm Roc; 4 lightning rods at the edges; exit pad |
-| side | 3-T1 Thunder Vault (off 3-03 West Rod Terrace) | optional | 0 | elite guard | Thunder Elemental |
-| side | 3-S1 Lightning Archive (off 3-04 East Rod Terrace) | secret | -12 |  |  |
+| 5 | B-01 Eye of the Storm | boss | -12 |  | boss: Storm Roc; 4 lightning rods at the edges; exit pad |
+| side | 3-T1 Thunder Vault (off 3-03 West Rod Terrace) | optional | 12 | elite guard | Thunder Elemental |
+| side | 3-S1 Lightning Archive (off 3-04 East Rod Terrace) | secret | 0 |  |  |
 
-Monster zones: 5 room groups, 4 trail packs (one about every 60 studs), 2 elite, 0 mini-boss, 1 boss.
+Monster zones: 5 room groups, 6 trail packs (one about every 60 studs), 2 elite, 0 mini-boss, 1 boss.
 Gates: 4 gate-in, 5 gate-out, 2 open, 1 boss-gate, 2 secret. Fight gates seal every doorway of a fight room while it fights, side-room doorways included.
-AutoRun guide: 24 points (13 on the main legs, 2 on the exit leg, 9 on side branches): room point, starter, every corner, bridge bank pairs; never skipped.
+AutoRun guide: 25 points (15 on the main legs, 2 on the exit leg, 8 on side branches): room point, starter, every corner, bridge bank pairs; never skipped.
 
 Rules held by every layout (checked by the generator and by `check-layouts.py`): rooms entered from the south; arenas <= 140 studs (boss exempt); 24-stud trails; height only steps down on trails (stairs slope 0.17, ramps <= 0.2, lifts); no stacked or spiral levels; at least 40 studs of rock between areas at different heights; nothing tall on the camera side (south/east) - dress tall rock on north/west only.

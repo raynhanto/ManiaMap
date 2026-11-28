@@ -24,55 +24,55 @@
         {
           "x": 0,
           "z": 720,
-          "y": 36,
+          "y": 48,
           "kind": "floor"
         },
         {
           "x": 24,
           "z": 720,
-          "y": 36,
+          "y": 48,
           "kind": "floor"
         },
         {
           "x": 48,
           "z": 720,
-          "y": 36,
+          "y": 48,
           "kind": "floor"
         },
         {
           "x": 0,
           "z": 744,
-          "y": 36,
+          "y": 48,
           "kind": "floor"
         },
         {
           "x": 24,
           "z": 744,
-          "y": 36,
+          "y": 48,
           "kind": "floor"
         },
         {
           "x": 48,
           "z": 744,
-          "y": 36,
+          "y": 48,
           "kind": "floor"
         },
         {
           "x": 0,
           "z": 768,
-          "y": 36,
+          "y": 48,
           "kind": "floor"
         },
         {
           "x": 24,
           "z": 768,
-          "y": 36,
+          "y": 48,
           "kind": "floor"
         },
         {
           "x": 48,
           "z": 768,
-          "y": 36,
+          "y": 48,
           "kind": "floor"
         }
       ],
@@ -89,55 +89,55 @@
         {
           "x": 24,
           "z": 696,
-          "y": 36,
+          "y": 48,
           "kind": "floor"
         },
         {
           "x": 24,
           "z": 672,
-          "y": 36,
+          "y": 48,
           "kind": "floor"
         },
         {
           "x": 48,
           "z": 672,
-          "y": 36,
+          "y": 48,
           "kind": "floor"
         },
         {
           "x": 48,
           "z": 648,
-          "y": 34,
+          "y": 46,
           "kind": "stairs"
         },
         {
           "x": 48,
           "z": 624,
-          "y": 30,
+          "y": 42,
           "kind": "stairs"
         },
         {
           "x": 72,
           "z": 624,
-          "y": 26,
+          "y": 38,
           "kind": "stairs"
         },
         {
           "x": 72,
           "z": 600,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 72,
           "z": 576,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 72,
           "z": 552,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         }
       ],
@@ -462,151 +462,151 @@
         {
           "x": 24,
           "z": 432,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 48,
           "z": 432,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 72,
           "z": 432,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 96,
           "z": 432,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 120,
           "z": 432,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 24,
           "z": 456,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 48,
           "z": 456,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 72,
           "z": 456,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 96,
           "z": 456,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 120,
           "z": 456,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 24,
           "z": 480,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 48,
           "z": 480,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 72,
           "z": 480,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 96,
           "z": 480,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 120,
           "z": 480,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 24,
           "z": 504,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 48,
           "z": 504,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 72,
           "z": 504,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 96,
           "z": 504,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 120,
           "z": 504,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 24,
           "z": 528,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 48,
           "z": 528,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 72,
           "z": 528,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 96,
           "z": 528,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 120,
           "z": 528,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         }
       ],
@@ -630,43 +630,43 @@
         {
           "x": 120,
           "z": 408,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 144,
           "z": 408,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 144,
           "z": 384,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 168,
           "z": 384,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 168,
           "z": 360,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 168,
           "z": 336,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 168,
           "z": 312,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         }
       ],
@@ -913,7 +913,7 @@
     },
     {
       "id": "Uid(2, 0, 0)",
-      "name": "Skull Gallery (Notion v1 room; no sheet wave table)",
+      "name": "2-03b Skull Gallery",
       "type": "arena",
       "walkable": true,
       "overlay": false,
@@ -921,121 +921,121 @@
         {
           "x": 120,
           "z": 216,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 144,
           "z": 216,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 168,
           "z": 216,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 192,
           "z": 216,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 216,
           "z": 216,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 120,
           "z": 240,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 144,
           "z": 240,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 168,
           "z": 240,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 192,
           "z": 240,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 216,
           "z": 240,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 120,
           "z": 264,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 144,
           "z": 264,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 168,
           "z": 264,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 192,
           "z": 264,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 216,
           "z": 264,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 120,
           "z": 288,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 144,
           "z": 288,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 168,
           "z": 288,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 192,
           "z": 288,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 216,
           "z": 288,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         }
       ],
@@ -1059,43 +1059,43 @@
         {
           "x": 120,
           "z": 192,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 120,
           "z": 168,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 144,
           "z": 168,
-          "y": 22,
+          "y": 34,
           "kind": "stairs"
         },
         {
           "x": 168,
           "z": 168,
-          "y": 18,
+          "y": 30,
           "kind": "stairs"
         },
         {
           "x": 168,
           "z": 144,
-          "y": 14,
+          "y": 26,
           "kind": "stairs"
         },
         {
           "x": 192,
           "z": 144,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 192,
           "z": 120,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         }
       ],
@@ -1350,151 +1350,151 @@
         {
           "x": 144,
           "z": 0,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 168,
           "z": 0,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 192,
           "z": 0,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 216,
           "z": 0,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 240,
           "z": 0,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 144,
           "z": 24,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 168,
           "z": 24,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 192,
           "z": 24,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 216,
           "z": 24,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 240,
           "z": 24,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 144,
           "z": 48,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 168,
           "z": 48,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 192,
           "z": 48,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 216,
           "z": 48,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 240,
           "z": 48,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 144,
           "z": 72,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 168,
           "z": 72,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 192,
           "z": 72,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 216,
           "z": 72,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 240,
           "z": 72,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 144,
           "z": 96,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 168,
           "z": 96,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 192,
           "z": 96,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 216,
           "z": 96,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         },
         {
           "x": 240,
           "z": 96,
-          "y": 12,
+          "y": 24,
           "kind": "floor"
         }
       ],
@@ -1536,31 +1536,31 @@
         {
           "x": 24,
           "z": 408,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 48,
           "z": 408,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 48,
           "z": 384,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 48,
           "z": 360,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 48,
           "z": 336,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         }
       ],
@@ -1745,73 +1745,73 @@
         {
           "x": 0,
           "z": 264,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 24,
           "z": 264,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 48,
           "z": 264,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 72,
           "z": 264,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 0,
           "z": 288,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 24,
           "z": 288,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 48,
           "z": 288,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 72,
           "z": 288,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 0,
           "z": 312,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 24,
           "z": 312,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 48,
           "z": 312,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         },
         {
           "x": 72,
           "z": 312,
-          "y": 24,
+          "y": 36,
           "kind": "floor"
         }
       ],
@@ -1955,12 +1955,12 @@
       "points": [
         {
           "distance": 0,
-          "y": 36,
+          "y": 48,
           "stairs": false
         },
         {
           "distance": 72,
-          "y": 36,
+          "y": 48,
           "stairs": false
         }
       ]
@@ -1971,52 +1971,52 @@
       "points": [
         {
           "distance": 72,
-          "y": 36,
+          "y": 48,
           "stairs": false
         },
         {
           "distance": 96,
-          "y": 36,
+          "y": 48,
           "stairs": false
         },
         {
           "distance": 120,
-          "y": 36,
+          "y": 48,
           "stairs": false
         },
         {
           "distance": 144,
-          "y": 36,
+          "y": 48,
           "stairs": false
         },
         {
           "distance": 168,
-          "y": 34,
+          "y": 46,
           "stairs": true
         },
         {
           "distance": 192,
-          "y": 30,
+          "y": 42,
           "stairs": true
         },
         {
           "distance": 216,
-          "y": 26,
+          "y": 38,
           "stairs": true
         },
         {
           "distance": 240,
-          "y": 24,
+          "y": 36,
           "stairs": false
         },
         {
           "distance": 264,
-          "y": 24,
+          "y": 36,
           "stairs": false
         },
         {
           "distance": 288,
-          "y": 24,
+          "y": 36,
           "stairs": false
         }
       ]
@@ -2027,12 +2027,12 @@
       "points": [
         {
           "distance": 288,
-          "y": 24,
+          "y": 36,
           "stairs": false
         },
         {
           "distance": 408,
-          "y": 24,
+          "y": 36,
           "stairs": false
         }
       ]
@@ -2043,58 +2043,58 @@
       "points": [
         {
           "distance": 408,
-          "y": 24,
+          "y": 36,
           "stairs": false
         },
         {
           "distance": 432,
-          "y": 24,
+          "y": 36,
           "stairs": false
         },
         {
           "distance": 456,
-          "y": 24,
+          "y": 36,
           "stairs": false
         },
         {
           "distance": 480,
-          "y": 24,
+          "y": 36,
           "stairs": false
         },
         {
           "distance": 504,
-          "y": 24,
+          "y": 36,
           "stairs": false
         },
         {
           "distance": 528,
-          "y": 24,
+          "y": 36,
           "stairs": false
         },
         {
           "distance": 552,
-          "y": 24,
+          "y": 36,
           "stairs": false
         },
         {
           "distance": 576,
-          "y": 24,
+          "y": 36,
           "stairs": false
         }
       ]
     },
     {
-      "name": "Skull Gallery (Notion v1 room; no sheet wave table)",
+      "name": "2-03b Skull Gallery",
       "type": "arena",
       "points": [
         {
           "distance": 576,
-          "y": 24,
+          "y": 36,
           "stairs": false
         },
         {
           "distance": 672,
-          "y": 24,
+          "y": 36,
           "stairs": false
         }
       ]
@@ -2105,42 +2105,42 @@
       "points": [
         {
           "distance": 672,
-          "y": 24,
+          "y": 36,
           "stairs": false
         },
         {
           "distance": 696,
-          "y": 24,
+          "y": 36,
           "stairs": false
         },
         {
           "distance": 720,
-          "y": 24,
+          "y": 36,
           "stairs": false
         },
         {
           "distance": 744,
-          "y": 22,
+          "y": 34,
           "stairs": true
         },
         {
           "distance": 768,
-          "y": 18,
+          "y": 30,
           "stairs": true
         },
         {
           "distance": 792,
-          "y": 14,
+          "y": 26,
           "stairs": true
         },
         {
           "distance": 816,
-          "y": 12,
+          "y": 24,
           "stairs": false
         },
         {
           "distance": 840,
-          "y": 12,
+          "y": 24,
           "stairs": false
         }
       ]
@@ -2151,12 +2151,12 @@
       "points": [
         {
           "distance": 840,
-          "y": 12,
+          "y": 24,
           "stairs": false
         },
         {
           "distance": 960,
-          "y": 12,
+          "y": 24,
           "stairs": false
         }
       ]
@@ -2165,7 +2165,7 @@
   "mainRoute": [
     "2-01 Ossuary Landing",
     "2-02 Bone Gallery",
-    "Skull Gallery (Notion v1 room; no sheet wave table)",
+    "2-03b Skull Gallery",
     "2-04 Ossuary"
   ],
   "routeLengthStuds": 960,
@@ -2178,7 +2178,7 @@
       "straight": false,
       "x": 36,
       "z": 756,
-      "y": 36
+      "y": 48
     },
     {
       "into": "1",
@@ -2188,7 +2188,7 @@
       "straight": false,
       "x": 36,
       "z": 708,
-      "y": 36
+      "y": 48
     },
     {
       "into": "1",
@@ -2198,7 +2198,7 @@
       "straight": false,
       "x": 36,
       "z": 684,
-      "y": 36
+      "y": 48
     },
     {
       "into": "1",
@@ -2208,7 +2208,7 @@
       "straight": false,
       "x": 60,
       "z": 684,
-      "y": 36
+      "y": 48
     },
     {
       "into": "1",
@@ -2218,7 +2218,7 @@
       "straight": false,
       "x": 60,
       "z": 636,
-      "y": 30
+      "y": 42
     },
     {
       "into": "1",
@@ -2228,7 +2228,7 @@
       "straight": false,
       "x": 84,
       "z": 636,
-      "y": 26
+      "y": 38
     },
     {
       "into": "2",
@@ -2238,7 +2238,7 @@
       "straight": false,
       "x": 84,
       "z": 492,
-      "y": 24
+      "y": 36
     },
     {
       "into": "2",
@@ -2248,7 +2248,7 @@
       "straight": false,
       "x": 132,
       "z": 420,
-      "y": 24
+      "y": 36
     },
     {
       "into": "2",
@@ -2258,7 +2258,7 @@
       "straight": false,
       "x": 156,
       "z": 420,
-      "y": 24
+      "y": 36
     },
     {
       "into": "2",
@@ -2268,7 +2268,7 @@
       "straight": false,
       "x": 156,
       "z": 396,
-      "y": 24
+      "y": 36
     },
     {
       "into": "2",
@@ -2278,7 +2278,7 @@
       "straight": false,
       "x": 180,
       "z": 396,
-      "y": 24
+      "y": 36
     },
     {
       "into": "3",
@@ -2288,7 +2288,7 @@
       "straight": false,
       "x": 180,
       "z": 252,
-      "y": 24
+      "y": 36
     },
     {
       "into": "3",
@@ -2298,7 +2298,7 @@
       "straight": false,
       "x": 132,
       "z": 204,
-      "y": 24
+      "y": 36
     },
     {
       "into": "3",
@@ -2308,7 +2308,7 @@
       "straight": false,
       "x": 132,
       "z": 180,
-      "y": 24
+      "y": 36
     },
     {
       "into": "3",
@@ -2318,7 +2318,7 @@
       "straight": false,
       "x": 180,
       "z": 180,
-      "y": 18
+      "y": 30
     },
     {
       "into": "3",
@@ -2328,7 +2328,7 @@
       "straight": false,
       "x": 180,
       "z": 156,
-      "y": 14
+      "y": 26
     },
     {
       "into": "3",
@@ -2338,7 +2338,7 @@
       "straight": false,
       "x": 204,
       "z": 156,
-      "y": 12
+      "y": 24
     },
     {
       "into": "exit",
@@ -2348,7 +2348,7 @@
       "straight": false,
       "x": 204,
       "z": 60,
-      "y": 12
+      "y": 24
     },
     {
       "into": "exit",
@@ -2358,7 +2358,7 @@
       "straight": false,
       "x": 204,
       "z": 28.8,
-      "y": 12
+      "y": 24
     },
     {
       "into": "2-03 Charnel Vault",
@@ -2368,7 +2368,7 @@
       "straight": false,
       "x": 84,
       "z": 492,
-      "y": 24
+      "y": 36
     },
     {
       "into": "2-03 Charnel Vault",
@@ -2378,7 +2378,7 @@
       "straight": false,
       "x": 36,
       "z": 420,
-      "y": 24
+      "y": 36
     },
     {
       "into": "2-03 Charnel Vault",
@@ -2388,7 +2388,7 @@
       "straight": false,
       "x": 60,
       "z": 420,
-      "y": 24
+      "y": 36
     },
     {
       "into": "2-03 Charnel Vault",
@@ -2398,7 +2398,7 @@
       "straight": false,
       "x": 36,
       "z": 300,
-      "y": 24
+      "y": 36
     }
   ],
   "rules": "Rooms entered from the south; tall dressing only on north/west sides (camera looks from the south-east); trails 24 studs wide; arenas \u003C= 140 studs (boss exempt); height only steps down on trails (slope \u003C= 0.2); no stacked areas: \u003E= 40 studs of rock between areas at different heights."

@@ -2126,12 +2126,6 @@
           "z": 24
         },
         {
-          "kind": "elite",
-          "label": "Reef Guard",
-          "x": 103.2,
-          "z": 16.8
-        },
-        {
           "kind": "pad",
           "label": "Exit pad",
           "x": 60,

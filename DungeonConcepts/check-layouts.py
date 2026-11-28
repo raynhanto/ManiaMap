@@ -23,7 +23,7 @@ for d in sys.argv[1:]:
                 if abs(A[3]['y'] - B[3]['y']) <= 6: continue
                 if A[1] == B[1] and abs(A[2] - B[2]) <= 4: continue          # along the same trail / stair
                 if A[0] == B[0] and 'basin' in (A[3]['kind'], B[3]['kind']): continue  # draining basin inside its room
-                gap = math.hypot(A[3]['x'] - B[3]['x'], A[3]['z'] - B[3]['z']) - CELL
+                gap = math.hypot(max(0, abs(A[3]['x'] - B[3]['x']) - CELL), max(0, abs(A[3]['z'] - B[3]['z']) - CELL))  # nearest edge/corner gap
                 mind = min(mind, gap)
         if mind < 40: probs.append('areas at different heights only %d studs apart' % mind)
         # arenas <= 140

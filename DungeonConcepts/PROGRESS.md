@@ -7,6 +7,8 @@ Skipped (finished maps in the game): 0, 1, 3.
 Run: `export PATH=$HOME/.dotnet:$PATH; dotnet run -c Release -- dungeons out-dungeons <key>`, then
 `python3 -I check-layouts.py out-dungeons/<key>` and `./make-dungeon-sheet.sh <key>`. Data: `Dungeons/Catalog.cs`.
 
+Update 28 Nov (late): all 8 regenerated after fixing the 40-stud gap check (diagonal corners) and lowering zone heights so boss floors end at y-12; 48/48 layouts pass `check-layouts.py`.
+
 | # | Dungeon | Status | Sheet |
 |---|---|---|---|
 | 2 | Sunken Grotto | done: rec + alt per zone, all checks pass | out-dungeons/02-sunken-grotto/02-sunken-grotto-sheet.png |

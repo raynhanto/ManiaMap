@@ -12,7 +12,7 @@ Picture: `02-sunken-grotto-sheet.png` (top row = recommended zones 1-3, bottom r
 Feel: bright upper caves open to the sky, quays, small waterfalls. **Interaction:** open 3 sluice valves; each drains the flooded trail ahead, the third drains the Sluice Chamber basin.
 
 Recommended: seed 1272, route 1320 studs , 288 x 1152 studs.
-Alternate: seed 5213, route 1344 studs, side rooms: 1-S1 Hermit's Nook.
+Alternate: seed 5224, route 1296 studs, side rooms: 1-S1 Hermit's Nook.
 
 | # | Room | Type | Floor y | Monster group | Set pieces |
 |---|---|---|---|---|---|
@@ -26,11 +26,11 @@ Alternate: seed 5213, route 1344 studs, side rooms: 1-S1 Hermit's Nook.
 |  | -> Trail C | trail | flat | 2 pack(s), 168 studs | flooded until valve 1; siren pools (pair) |
 | 4 | 1-04 Kelp Grotto | arena | 72 | Tide Warriors + Tide Sporelings | Sluice valve 2 |
 |  | -> Trail D | trail | flat | 2 pack(s), 144 studs | flooded until valve 2 |
-| 5 | 1-05 Sluice Chamber | event | 72 (basin 60) | 2 waves while valve 3 is held | Sluice valve 3 (hold 10 s); drain; elite: Reef Guard; exit pad |
+| 5 | 1-05 Sluice Chamber | event | 72 (basin 60) | 2 waves while valve 3 is held | Sluice valve 3 (hold 10 s); drain; exit pad |
 | side | 1-S1 Hermit's Nook (off Shell Fork) | secret | 72 |  |  |
 | side | Shell Shrine (extra) (off 1-02 Tidepool Cave) | optional | 84 | Tide Mosslings guard a shell chest |  |
 
-Monster zones: 5 room groups, 11 trail packs (one about every 60 studs), 1 elite, 0 mini-boss, 0 boss.
+Monster zones: 5 room groups, 11 trail packs (one about every 60 studs), 0 elite, 0 mini-boss, 0 boss.
 Gates: 4 open, 2 gate-in, 2 gate-out, 4 objective-gate, 2 secret. Fight gates seal every doorway of a fight room while it fights, side-room doorways included.
 AutoRun guide: 35 points (24 on the main legs, 2 on the exit leg, 9 on side branches): room point, starter, every corner, bridge bank pairs; never skipped.
 

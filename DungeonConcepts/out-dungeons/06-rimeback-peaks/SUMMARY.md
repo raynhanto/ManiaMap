@@ -17,17 +17,17 @@ Alternate: seed 5600, route 1152 studs, side rooms: 1-S1 Snowdrift Hollow.
 
 | # | Room | Type | Floor y | Monster group | Set pieces |
 |---|---|---|---|---|---|
-| 0 | 1-01 Trailhead | start | 60 |  |  |
+| 0 | 1-01 Trailhead | start | 72 |  |  |
 |  | -> Trail A | trail | down 12 studs (stairs) | 2 pack(s), 144 studs |  |
-| 1 | 1-02 Switchback | arena | 48 | Frost Mosslings + Ice Wolves |  |
+| 1 | 1-02 Switchback | arena | 60 | Frost Mosslings + Ice Wolves |  |
 |  | -> Trail B | trail | flat | 2 pack(s), 144 studs | freezing fog |
-| 2 | 1-03 Gate Shelf | arena | 48 | Frost SlateGuard + Frost Sporelings | Brazier 1 (thaws gate 1) |
+| 2 | 1-03 Gate Shelf | arena | 60 | Frost SlateGuard + Frost Sporelings | Brazier 1 (thaws gate 1) |
 |  | -> Trail C | trail | down 12 studs (stairs) | 2 pack(s), 168 studs | frozen gate 1 (thaws at brazier 1) |
-| 3 | 1-04 Rockfall Ledge | arena | 36 | Ice Wolves + Ridge Ram | Brazier 2; hazard: falling snow rings |
+| 3 | 1-04 Rockfall Ledge | arena | 48 | Ice Wolves + Ridge Ram | Brazier 2; hazard: falling snow rings |
 |  | -> Trail D | trail | flat | 2 pack(s), 144 studs | frozen gate 2 (thaws at brazier 2); freezing fog |
-| 4 | 1-05 Frozen Gate | arena | 36 | Frost MossMender + Ridge Rams + Frost Burrowroots | Brazier 3 (10 s hold); exit pad |
-| side | 1-T1 Hunter's Cache (off 1-03 Gate Shelf) | optional | 48 | guarded chest |  |
-| side | 1-S1 Snowdrift Hollow (off 1-04 Rockfall Ledge) | secret | 36 |  |  |
+| 4 | 1-05 Frozen Gate | arena | 48 | Frost MossMender + Ridge Rams + Frost Burrowroots | Brazier 3 (10 s hold); exit pad |
+| side | 1-T1 Hunter's Cache (off 1-03 Gate Shelf) | optional | 60 | guarded chest |  |
+| side | 1-S1 Snowdrift Hollow (off 1-04 Rockfall Ledge) | secret | 48 |  |  |
 
 Monster zones: 5 room groups, 9 trail packs (one about every 60 studs), 0 elite, 0 mini-boss, 0 boss.
 Gates: 2 gate-in, 2 gate-out, 2 open, 4 objective-gate, 2 secret. Fight gates seal every doorway of a fight room while it fights, side-room doorways included.
@@ -41,15 +41,15 @@ Alternate: seed 15601, route 984 studs, side rooms: 2-T1 Frozen Larder.
 
 | # | Room | Type | Floor y | Monster group | Set pieces |
 |---|---|---|---|---|---|
-| 0 | 2-01 Camp Gate | start | 36 |  |  |
+| 0 | 2-01 Camp Gate | start | 48 |  |  |
 |  | -> Trail A | trail | down 12 studs (stairs) | 2 pack(s), 168 studs |  |
-| 1 | 2-02 Tent Row | arena | 24 | Ice Wolves + Frost Mosslings |  |
+| 1 | 2-02 Tent Row | arena | 36 | Ice Wolves + Frost Mosslings |  |
 |  | -> Trail B | trail | flat | 3 pack(s), 216 studs | snow drift |
-| 2 | 2-03 Firewood Store | arena | 24 | Ridge Rams + Frost Sporelings | 3 fuel bundles |
+| 2 | 2-03 Firewood Store | arena | 36 | Ridge Rams + Frost Sporelings | 3 fuel bundles |
 |  | -> Trail C | trail | down 12 studs (stairs) | 2 pack(s), 192 studs |  |
-| 3 | 2-04 Moonlit Camp | event | 12 | Blizzard waves: Ice Wolves, Frost SlateGuard | Camp fire (has HP); hazard: shrinking blizzard; mini-boss:  Wendigo Stalker; exit pad |
-| side | 2-S1 Trapper's Tent (off 2-02 Tent Row) | secret | 24 |  |  |
-| side | 2-T1 Frozen Larder (off 2-03 Firewood Store) | optional | 24 | crack 3 ice crates in 8 s |  |
+| 3 | 2-04 Moonlit Camp | event | 24 | Blizzard waves: Ice Wolves, Frost SlateGuard | Camp fire (has HP); hazard: shrinking blizzard; mini-boss:  Wendigo Stalker; exit pad |
+| side | 2-S1 Trapper's Tent (off 2-02 Tent Row) | secret | 36 |  |  |
+| side | 2-T1 Frozen Larder (off 2-03 Firewood Store) | optional | 36 | crack 3 ice crates in 8 s |  |
 
 Monster zones: 4 room groups, 8 trail packs (one about every 60 studs), 0 elite, 1 mini-boss, 0 boss.
 Gates: 2 open, 3 gate-in, 3 gate-out, 2 secret. Fight gates seal every doorway of a fight room while it fights, side-room doorways included.
@@ -59,23 +59,23 @@ AutoRun guide: 27 points (17 on the main legs, 2 on the exit leg, 8 on side bran
 Feel: glittering ice caves, trapped spirits, cold blue light. **Interaction:** free 3 trapped ice spirits (3 s channel each).
 
 Recommended: seed 22096, route 1248 studs , 336 x 1152 studs.
-Alternate: seed 25609, route 1296 studs, side rooms: 3-S1 Crystal Grotto.
+Alternate: seed 25698, route 1272 studs, side rooms: 3-S1 Crystal Grotto.
 
 | # | Room | Type | Floor y | Monster group | Set pieces |
 |---|---|---|---|---|---|
-| 0 | 3-01 Cave Mouth | start | 12 |  |  |
+| 0 | 3-01 Cave Mouth | start | 24 |  |  |
 |  | -> Trail A | trail | down 12 studs (stairs) | 1 pack(s), 120 studs |  |
-| 1 | 3-02 Icefall Passage | arena | 0 | Frost SlateGuard + Ice Wolves |  |
+| 1 | 3-02 Icefall Passage | arena | 12 | Frost SlateGuard + Ice Wolves |  |
 |  | -> Trail B | trail | flat | 1 pack(s), 96 studs | icicle drop |
-| 2 | 3-03 Spirit Cell A | arena | 0 | Frost Burrowroots + Frost MossMender | Ice spirit 1 |
+| 2 | 3-03 Spirit Cell A | arena | 12 | Frost Burrowroots + Frost MossMender | Ice spirit 1 |
 |  | -> Trail C | trail | down 12 studs (stairs) | 1 pack(s), 120 studs |  |
-| 3 | 3-04 Spirit Cell B | arena | -12 | Ridge Rams + Frost Mosslings | Ice spirit 2; hazard: thick fog |
+| 3 | 3-04 Spirit Cell B | arena | 0 | Ridge Rams + Frost Mosslings | Ice spirit 2; hazard: thick fog |
 |  | -> Trail D | trail | flat | 1 pack(s), 96 studs | icicle drop |
-| 4 | 3-05 Wyrm Gate | arena | -12 | Ice Wolves + Ridge Ram + Frost SlateGuard | Ice spirit 3 |
+| 4 | 3-05 Wyrm Gate | arena | 0 | Ice Wolves + Ridge Ram + Frost SlateGuard | Ice spirit 3 |
 |  | -> Trail E | trail | down 12 studs (stairs) | 1 pack(s), 120 studs |  |
-| 5 | B-01 Wyrm Hollow | boss | -24 |  | boss: Rimecoil Wyrm; 4 ember pylons (warm circles); exit pad |
-| side | 3-T1 Frozen Hoard (off 3-03 Spirit Cell A) | optional | 0 | elite guard | Yeti Brute |
-| side | 3-S1 Crystal Grotto (off 3-04 Spirit Cell B) | secret | -12 |  |  |
+| 5 | B-01 Wyrm Hollow | boss | -12 |  | boss: Rimecoil Wyrm; 4 ember pylons (warm circles); exit pad |
+| side | 3-T1 Frozen Hoard (off 3-03 Spirit Cell A) | optional | 12 | elite guard | Yeti Brute |
+| side | 3-S1 Crystal Grotto (off 3-04 Spirit Cell B) | secret | 0 |  |  |
 
 Monster zones: 5 room groups, 6 trail packs (one about every 60 studs), 1 elite, 0 mini-boss, 1 boss.
 Gates: 4 gate-in, 5 gate-out, 2 open, 1 boss-gate, 2 secret. Fight gates seal every doorway of a fight room while it fights, side-room doorways included.

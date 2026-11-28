@@ -1,5 +1,25 @@
 # Dungeon concepts (ManiaMap generator)
 
+## Current: all dungeons (28 Nov 2026)
+
+```bash
+export PATH=$HOME/.dotnet:$PATH
+dotnet run -c Release -- dungeons out-dungeons all          # or one key, e.g. 05-stormspire
+python3 -I check-layouts.py out-dungeons/*                   # independent rule check
+./make-dungeon-sheet.sh 05-stormspire                        # PNGs + <key>-sheet.png (row 1 recommended, row 2 alternate)
+```
+
+Data per dungeon: `Dungeons/Catalog.cs` (rooms, trails with length/drop/flags, side rooms). Engine: `Dungeons/DungeonModel.cs`
+(builder), `Grotto/GrottoLayout.cs` (heights, monster markers, gates, AutoRun guide points, 40-stud gap check, JSON),
+`Grotto/GrottoRender.cs` (picture + side view). Per dungeon `out-dungeons/<key>/`: `Z<n>-Rec|Alt.json/.svg/.png`,
+`SUMMARY.md`, sheet. Progress: `PROGRESS.md`.
+
+The folders `out/` (first neutral test) and `out-grotto/` (23 Nov Grotto candidates) are superseded and kept only for history.
+
+---
+
+## Older notes
+
 Makes dungeon **layout concepts** for the Roblox co-op auto dungeon game. Concept only: no Roblox or game code here.
 
 Run (needs the .NET 8 SDK; installed per-user at `~/.dotnet`):

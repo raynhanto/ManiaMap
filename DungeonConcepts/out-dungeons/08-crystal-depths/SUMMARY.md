@@ -17,17 +17,17 @@ Alternate: seed 5800, route 1104 studs, side rooms: 1-S1 Collapsed Seam.
 
 | # | Room | Type | Floor y | Monster group | Set pieces |
 |---|---|---|---|---|---|
-| 0 | 1-01 Pit Entrance | start | 60 |  |  |
+| 0 | 1-01 Pit Entrance | start | 72 |  |  |
 |  | -> Trail A | trail | down 12 studs (stairs) | 2 pack(s), 168 studs |  |
-| 1 | 1-02 Loading Dock | arena | 48 | Crystal Mosslings + Shard Bats |  |
+| 1 | 1-02 Loading Dock | arena | 60 | Crystal Mosslings + Shard Bats |  |
 |  | -> Trail B | trail | flat | 2 pack(s), 168 studs | cart rail (push) |
-| 2 | 1-03 Cart Shed | arena | 48 | Crystal SlateGuard + Crystal Sporelings | Cart lever 1 |
+| 2 | 1-03 Cart Shed | arena | 60 | Crystal SlateGuard + Crystal Sporelings | Cart lever 1 |
 |  | -> Trail C | trail | down 12 studs (stairs) | 2 pack(s), 168 studs |  |
-| 3 | 1-04 Winch Tunnel | arena | 36 | Shard Bats + Crystal Burrowroots | Cart lever 2 |
+| 3 | 1-04 Winch Tunnel | arena | 48 | Shard Bats + Crystal Burrowroots | Cart lever 2 |
 |  | -> Trail D | trail | flat | 2 pack(s), 168 studs | cart rail (push) |
-| 4 | 1-05 Switchyard | arena | 36 | waves from both rail tunnels: Crystal SlateSlingers, Mirror Warden | Cart lever 3 (10 s hold); exit pad |
-| side | 1-T1 Foreman's Locker (off 1-03 Cart Shed) | optional | 48 | guarded chest |  |
-| side | 1-S1 Collapsed Seam (off 1-04 Winch Tunnel) | secret | 36 |  |  |
+| 4 | 1-05 Switchyard | arena | 48 | waves from both rail tunnels: Crystal SlateSlingers, Mirror Warden | Cart lever 3 (10 s hold); exit pad |
+| side | 1-T1 Foreman's Locker (off 1-03 Cart Shed) | optional | 60 | guarded chest |  |
+| side | 1-S1 Collapsed Seam (off 1-04 Winch Tunnel) | secret | 48 |  |  |
 
 Monster zones: 5 room groups, 9 trail packs (one about every 60 studs), 0 elite, 0 mini-boss, 0 boss.
 Gates: 4 gate-in, 4 gate-out, 2 open, 2 secret. Fight gates seal every doorway of a fight room while it fights, side-room doorways included.
@@ -41,14 +41,14 @@ Alternate: seed 15801, route 1056 studs, side rooms: 2-T1 Lens Cabinet.
 
 | # | Room | Type | Floor y | Monster group | Set pieces |
 |---|---|---|---|---|---|
-| 0 | 2-01 Hall Landing | start | 36 |  |  |
+| 0 | 2-01 Hall Landing | start | 48 |  |  |
 |  | -> Trail A | trail | down 12 studs (stairs) | 3 pack(s), 216 studs |  |
-| 1 | 2-02 Facet Gallery | arena | 24 | Mirror Wardens + Crystal Mosslings |  |
+| 1 | 2-02 Facet Gallery | arena | 36 | Mirror Wardens + Crystal Mosslings |  |
 |  | -> Trail B | trail | flat | 3 pack(s), 216 studs | reflected beam |
-| 2 | 2-03 Beam Antechamber | arena | 24 | Shard Bats + Crystal SlateGuard | Fixed mirror (lesson) |
+| 2 | 2-03 Beam Antechamber | arena | 36 | Shard Bats + Crystal SlateGuard | Fixed mirror (lesson) |
 |  | -> Trail C | trail | down 12 studs (stairs) | 3 pack(s), 216 studs |  |
-| 3 | 2-04 Mirror Hall | event | 12 | beam waves: Mirror Wardens, Shard Bats | 3 floor mirrors + 3 door crystals; hazard: reflected beams; mini-boss:  Gazer; exit pad |
-| side | 2-T1 Lens Cabinet (off 2-03 Beam Antechamber) | optional | 24 | elite guard | Crystal Golem |
+| 3 | 2-04 Mirror Hall | event | 24 | beam waves: Mirror Wardens, Shard Bats | 3 floor mirrors + 3 door crystals; hazard: reflected beams; mini-boss:  Gazer; exit pad |
+| side | 2-T1 Lens Cabinet (off 2-03 Beam Antechamber) | optional | 36 | elite guard | Crystal Golem |
 
 Monster zones: 4 room groups, 10 trail packs (one about every 60 studs), 1 elite, 1 mini-boss, 0 boss.
 Gates: 3 gate-in, 3 gate-out, 2 open. Fight gates seal every doorway of a fight room while it fights, side-room doorways included.
@@ -62,19 +62,19 @@ Alternate: seed 25884, route 1248 studs, side rooms: 3-S1 Glowing Pocket.
 
 | # | Room | Type | Floor y | Monster group | Set pieces |
 |---|---|---|---|---|---|
-| 0 | 3-01 Vein Entry | start | 12 |  |  |
+| 0 | 3-01 Vein Entry | start | 24 |  |  |
 |  | -> Trail A | trail | down 12 studs (stairs) | 1 pack(s), 120 studs |  |
-| 1 | 3-02 Geode Cavern | arena | 0 | Crystal Burrowroots + Shard Bats |  |
+| 1 | 3-02 Geode Cavern | arena | 12 | Crystal Burrowroots + Shard Bats |  |
 |  | -> Trail B | trail | flat | 1 pack(s), 96 studs | corrupt zone |
-| 2 | 3-03 Corrupted Crystal I | arena | 0 | Mirror Warden + Crystal Sporelings | Corrupted crystal 1 |
+| 2 | 3-03 Corrupted Crystal I | arena | 12 | Mirror Warden + Crystal Sporelings | Corrupted crystal 1 |
 |  | -> Trail C | trail | down 12 studs (stairs) | 1 pack(s), 120 studs |  |
-| 3 | 3-04 Corrupted Crystal II | arena | -12 | Crystal SlateGuard + Shard Bats | Corrupted crystal 2 |
+| 3 | 3-04 Corrupted Crystal II | arena | 0 | Crystal SlateGuard + Shard Bats | Corrupted crystal 2 |
 |  | -> Trail D | trail | flat | 1 pack(s), 96 studs | corrupt zone |
-| 4 | 3-05 Corrupted Crystal III | arena | -12 | Mirror Wardens + Crystal SlateSlingers + Crystal Mosslings | Corrupted crystal 3 |
+| 4 | 3-05 Corrupted Crystal III | arena | 0 | Mirror Wardens + Crystal SlateSlingers + Crystal Mosslings | Corrupted crystal 3 |
 |  | -> Trail E | trail | down 12 studs (stairs) | 1 pack(s), 120 studs |  |
-| 5 | B-01 Prism Chamber | boss | -24 |  | boss: The Prism Eye; 6 crystal pillars + 4 focus pylons; exit pad |
-| side | 3-T1 Vein Strongbox (off 3-03 Corrupted Crystal I) | optional | 0 | elite guard | Geode Lurker |
-| side | 3-S1 Glowing Pocket (off 3-04 Corrupted Crystal II) | secret | -12 |  |  |
+| 5 | B-01 Prism Chamber | boss | -12 |  | boss: The Prism Eye; 6 crystal pillars + 4 focus pylons; exit pad |
+| side | 3-T1 Vein Strongbox (off 3-03 Corrupted Crystal I) | optional | 12 | elite guard | Geode Lurker |
+| side | 3-S1 Glowing Pocket (off 3-04 Corrupted Crystal II) | secret | 0 |  |  |
 
 Monster zones: 5 room groups, 6 trail packs (one about every 60 studs), 1 elite, 0 mini-boss, 1 boss.
 Gates: 4 gate-in, 5 gate-out, 2 open, 1 boss-gate, 2 secret. Fight gates seal every doorway of a fight room while it fights, side-room doorways included.
