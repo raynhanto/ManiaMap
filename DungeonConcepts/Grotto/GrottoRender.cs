@@ -6,7 +6,7 @@ namespace Grotto;
 // Top-down map (north up) with heights as colour, plus a side view unrolled along the walking route.
 public static class Render
 {
-    const int P = 15;
+    const int P = 20;
     static string F(double v) => v.ToString("0.#", CultureInfo.InvariantCulture);
     static string Esc(string s) => s.Replace("&", "&amp;").Replace("<", "&lt;");
 
@@ -19,34 +19,38 @@ public static class Render
     }
     static string TypeColor(string t) => t switch
     {
-        "arena" => "#d9534f", "start" => "#2e9e4f", "exit" => "#e0a800", "boss" => "#5b1f1f", "secret" or "secret-trail" => "#7a3fd1", "optional" => "#2d7fd3",
+        "arena" => "#d9534f", "event" => "#b03a8a", "start" => "#2e9e4f", "exit" => "#e0a800", "boss" => "#5b1f1f", "secret" or "secret-trail" => "#7a3fd1", "optional" => "#2d7fd3",
         "bridge" => "#8a5a2b", "spiral" => "#1e7f8c", "junction" => "#777", _ => "#6b7a80",
     };
     static string Chip(string t) => t switch
     {
-        "arena" => "FIGHT ROOM", "start" => "safe start", "exit" => "exit pad", "boss" => "BOSS + exit pad", "secret" => "secret", "optional" => "optional", "junction" => "path fork", "spiral" => "set piece", _ => "",
+        "arena" => "FIGHT ROOM", "event" => "EVENT ROOM", "start" => "safe start", "exit" => "exit pad", "boss" => "BOSS + exit pad", "secret" => "secret", "optional" => "optional", "junction" => "path fork", "spiral" => "set piece", _ => "",
     };
 
     public static string Svg(GZone z)
     {
-        int margin = 28, headerH = 92;
+        int margin = 28, headerH = 112;
         int mapW = z.Width * P, mapH = z.Depth * P;
         int w = Math.Max(mapW + margin * 2, 680);
-        int legendH = 150, sideH = 330;
+        int legendH = 200, sideH = 330;
         int h = headerH + mapH + legendH + sideH + 30;
         var sb = new StringBuilder();
         sb.Append($"<svg xmlns='http://www.w3.org/2000/svg' width='{w}' height='{h}' viewBox='0 0 {w} {h}' font-family='Helvetica,Arial,sans-serif'>");
         sb.Append("<defs><pattern id='st' width='6' height='6' patternUnits='userSpaceOnUse'><path d='M0 5 L6 5' stroke='#00000070' stroke-width='1.6'/></pattern>" +
                   "<pattern id='wv' width='8' height='6' patternUnits='userSpaceOnUse'><path d='M0 3 Q2 0 4 3 T8 3' fill='none' stroke='#ffffffb0' stroke-width='1'/></pattern></defs>");
         sb.Append($"<rect width='{w}' height='{h}' fill='#faf7f0'/>");
-        int fights = z.Parts.Count(p => p.Type == "arena"), side = z.Parts.Count(p => p.Type is "secret" or "optional");
-        sb.Append($"<text x='{margin}' y='28' font-size='19' font-weight='bold' fill='#10323d'>Sunken Grotto {z.Id}  (seed {z.Seed})</text>");
-        sb.Append($"<text x='{margin}' y='48' font-size='12' fill='#33505a'>{Esc(z.Spec.Title)}</text>");
-        sb.Append($"<text x='{margin}' y='66' font-size='11' fill='#667'>{fights} fight rooms, {side} side room(s) - {z.Width * Rules.CellStuds} x {z.Depth * Rules.CellStuds} studs - north is up - heights in studs (colour = height)</text>");
+        int fights = z.Parts.Count(p => p.Type is "arena" or "event"), side = z.Parts.Count(p => p.Type is "secret" or "optional");
+        sb.Append($"<text x='{margin}' y='26' font-size='18' font-weight='bold' fill='#10323d'>{Esc(z.Spec.Dungeon)} - {Esc(z.Spec.Title)}</text>");
+        sb.Append($"<text x='{margin}' y='44' font-size='12' font-weight='bold' fill='{(z.Spec.Role == "Alternate" ? "#8a5a00" : "#1f7a3a")}'>{Esc(z.Spec.Role)} layout  (seed {z.Seed}, route {z.RouteLen:0} studs)</text>");
+        sb.Append($"<text x='{margin}' y='60' font-size='10.5' fill='#33505a'>Feel: {Esc(z.Spec.Feel)}</text>");
+        string it = "Interaction: " + z.Spec.Interaction; int maxc = Math.Max(60, (w - margin * 2) / 6);
+        sb.Append($"<text x='{margin}' y='74' font-size='10.5' fill='#33505a'>{Esc(it.Length > maxc ? it[..maxc] : it)}</text>");
+        if (it.Length > maxc) sb.Append($"<text x='{margin}' y='87' font-size='10.5' fill='#33505a'>{Esc(it[maxc..].Length > maxc ? it[maxc..][..maxc] + "..." : it[maxc..])}</text>");
+        sb.Append($"<text x='{margin}' y='102' font-size='11' fill='#667'>{fights} fight rooms, {side} side room(s) - {z.Width * Rules.CellStuds} x {z.Depth * Rules.CellStuds} studs - north is up - heights in studs (colour = height)</text>");
         int ox = (w - mapW) / 2, oy = headerH;
         double X(double c) => ox + (c - z.MinCol) * P; double Y(double r) => oy + (r - z.MinRow) * P;
-        sb.Append($"<rect x='{ox - 10}' y='{oy - 10}' width='{mapW + 20}' height='{mapH + 20}' rx='10' fill='#1b5767'/>"); // the sea
-        sb.Append($"<text x='{ox - 4}' y='{oy + 2}' font-size='9' fill='#8fd3dc'>deep water around everything</text>");
+        sb.Append($"<rect x='{ox - 10}' y='{oy - 10}' width='{mapW + 20}' height='{mapH + 20}' rx='10' fill='{z.Spec.Bg}'/>"); // the surroundings
+        sb.Append($"<text x='{ox - 4}' y='{oy + 2}' font-size='9' fill='#cfe3e6'>{Esc(z.Spec.BgLabel)}</text>");
         var land = z.Parts.Where(p => !p.Overlay && p.Walkable).ToList();
         var landByRoom = land.GroupBy(p => p.RoomId).ToDictionary(g => g.Key, g => g.SelectMany(p => p.Cells.Select(c => (c.R, c.C))).ToHashSet());
         foreach (var p in z.Parts.Where(p => !p.Overlay && !p.Walkable))
@@ -110,6 +114,14 @@ public static class Render
                 void Dot(string fill, string letter, double r = 6) { sb.Append($"<circle cx='{F(cx)}' cy='{F(cy)}' r='{F(r)}' fill='{fill}' stroke='#fff' stroke-width='1.4'/><text x='{F(cx)}' y='{F(cy + 3.2)}' font-size='8.5' font-weight='bold' text-anchor='middle' fill='#111'>{letter}</text>"); }
                 switch (f.Kind)
                 {
+                    case "group": sb.Append($"<circle cx='{F(cx)}' cy='{F(cy + 12)}' r='7' fill='#d9534f' stroke='#fff' stroke-width='1.5'/><text x='{F(cx)}' y='{F(cy + 15.5)}' font-size='9' font-weight='bold' text-anchor='middle' fill='#fff'>G</text><text x='{F(cx)}' y='{F(cy + 30)}' font-size='7.5' text-anchor='middle' fill='#5a1010' {Halo}>{Esc(f.Label.Length > 34 ? f.Label[..34] + "..." : f.Label)}</text>"); break;
+                    case "pack": sb.Append($"<circle cx='{F(cx)}' cy='{F(cy)}' r='3.6' fill='#e0312b' stroke='#fff' stroke-width='1'/>"); break;
+                    case "elite": sb.Append($"<path d='M{F(cx)} {F(cy - 8)} l2.4 5.3 5.6 .5 -4.3 3.7 1.3 5.6 -5 -3 -5 3 1.3 -5.6 -4.3 -3.7 5.6 -.5z' fill='#8e44ad' stroke='#fff'/><text x='{F(cx + 9)}' y='{F(cy + 3)}' font-size='8' fill='#4a1a60' {Halo}>elite: {Esc(f.Label)}</text>"); break;
+                    case "boss": sb.Append($"<circle cx='{F(cx)}' cy='{F(cy)}' r='{F(P * 1.8)}' fill='#2b0f0f' stroke='#ff5a3c' stroke-width='2.5'/><text x='{F(cx)}' y='{F(cy + 3)}' font-size='9.5' font-weight='bold' text-anchor='middle' fill='#ffb199'>BOSS</text><text x='{F(cx)}' y='{F(cy + P * 1.8 + 11)}' font-size='9' font-weight='bold' text-anchor='middle' fill='#fff'>{Esc(f.Label)}</text>"); break;
+                    case "interact": Dot("#ffd400", "I"); sb.Append($"<text x='{F(cx + 8)}' y='{F(cy + 3)}' font-size='7.5' fill='#3a3000' {Halo}>{Esc(f.Label)}</text>"); break;
+                    case "hazard": sb.Append($"<path d='M{F(cx)} {F(cy - 7)} l7 12 h-14z' fill='#ff8a00' stroke='#fff'/><text x='{F(cx + 8)}' y='{F(cy + 3)}' font-size='7.5' fill='#5a2a00' {Halo}>{Esc(f.Label)}</text>"); break;
+                    case "decor": sb.Append($"<circle cx='{F(cx)}' cy='{F(cy)}' r='6' fill='#5FC9D0' stroke='#fff'/><text x='{F(cx + 8)}' y='{F(cy + 3)}' font-size='7.5' fill='#06303a' {Halo}>{Esc(f.Label)}</text>"); break;
+                    case "pad": sb.Append($"<rect x='{F(cx - 12)}' y='{F(cy - 6)}' width='24' height='12' rx='3' fill='#1fbf5a' stroke='#fff'/><text x='{F(cx)}' y='{F(cy + 3)}' font-size='7.5' font-weight='bold' text-anchor='middle' fill='#fff'>EXIT</text>"); break;
                     case "pool": sb.Append($"<ellipse cx='{F(cx)}' cy='{F(cy)}' rx='7' ry='5.5' fill='#2FB7B0' stroke='#fff' stroke-width='1.4'/><path d='M{F(cx - 4)} {F(cy)} q2 -2 4 0 t4 0' stroke='#fff' fill='none'/>"); break;
                     case "eel": Dot("#e35d5d", "E", 5); break;
                     case "valve": Dot("#ffd400", "V"); break;
@@ -119,7 +131,7 @@ public static class Render
                     case "siren": Dot("#ff7fa0", "S", 6); break;
                     case "lens": Dot("#cfefff", "T"); break;
                     case "shrine": Dot("#f2eee4", "P", 7); break;
-                    case "miniboss": Dot("#c0504d", "M"); break;
+                    case "miniboss": Dot("#c0504d", "M", 8); sb.Append($"<text x='{F(cx + 10)}' y='{F(cy + 3)}' font-size='8' font-weight='bold' fill='#5a1010' {Halo}>mini-boss: {Esc(f.Label)}</text>"); break;
                     case "drain": sb.Append($"<text x='{F(cx)}' y='{F(cy)}' font-size='8' text-anchor='middle' fill='#06303a' {Halo}>drains</text>"); break;
                     case "hydra": sb.Append($"<circle cx='{F(cx)}' cy='{F(cy)}' r='{F(P * 1.7)}' fill='#0B2F3C' stroke='#5FF2E0' stroke-width='2'/><text x='{F(cx)}' y='{F(cy + 3)}' font-size='10' font-weight='bold' text-anchor='middle' fill='#5FF2E0'>HYDRA</text>"); break;
                     case "waterfall": sb.Append($"<rect x='{F(cx - P)}' y='{F(cy - P / 2 - 2)}' width='{P * 2}' height='5' fill='#cfefff' stroke='#fff'/><text x='{F(cx + P + 3)}' y='{F(cy)}' font-size='8.5' fill='#fff'>waterfall</text>"); break;
@@ -129,6 +141,8 @@ public static class Render
                     case "note": sb.Append($"<text x='{F(cx + 10)}' y='{F(cy + 3)}' font-size='8.5' font-style='italic' fill='#10323d' {Halo}>{Esc(f.Label)}</text>"); break;
                 }
             }
+        foreach (var g in z.Guide)
+            sb.Append($"<circle cx='{F(X(g.C))}' cy='{F(Y(g.R))}' r='{(g.Kind == "room" ? 3.2 : 2.6)}' fill='{(g.Straight ? "#ffb000" : g.Branch == "main" ? "#ffffff" : "#d9c8ff")}' stroke='#111' stroke-width='1'/>");
         var lt = z.Parts.SelectMany(p => p.Feats).FirstOrDefault(f => f.Kind == "lift-top"); var lb = z.Parts.SelectMany(p => p.Feats).FirstOrDefault(f => f.Kind == "lift-bottom");
         if (lt != null && lb != null) sb.Append($"<line x1='{F(X(lt.C))}' y1='{F(Y(lt.R))}' x2='{F(X(lb.C))}' y2='{F(Y(lb.R))}' stroke='#ffd400' stroke-width='2' stroke-dasharray='4,3'/>");
         // labels
@@ -172,11 +186,17 @@ public static class Render
         Key("air tunnel", "<rect x='{x}' y='{y}' width='16' height='12' fill='#bff6ff' stroke='#35c4d6'/>", 16);
         Key("bridge / aqueduct", "<rect x='{x}' y='{y}' width='16' height='12' fill='#8a5a2b'/>", 16);
         Key("siren pool", "<ellipse cx='{x}' cy='{y}' rx='7' ry='5' fill='#2FB7B0' stroke='#333'/>", 8);
-        Key("V valve  D diver  L lantern  E eel hole  Q queen  S siren  P shrine  T tide lens  M mini-boss", "", 0);
+        Key("monster group", "<circle cx='{x}' cy='{y}' r='6' fill='#d9534f'/>", 8);
+        Key("trail pack (every ~60 studs)", "<circle cx='{x}' cy='{y}' r='3.6' fill='#e0312b'/>", 6);
+        Key("elite", "<circle cx='{x}' cy='{y}' r='5' fill='#8e44ad'/>", 6);
+        Key("mini-boss", "<circle cx='{x}' cy='{y}' r='6' fill='#c0504d'/>", 8);
+        Key("interaction", "<circle cx='{x}' cy='{y}' r='6' fill='#ffd400'/>", 8);
+        Key("hazard", "<path d='M{x} {y} l6 0 l-3 -8z' fill='#ff8a00'/>", 8);
+        Key("AutoRun guide point (white main, lilac side branch, amber bridge start)", "<circle cx='{x}' cy='{y}' r='3' fill='#fff' stroke='#111'/>", 6);
         Key("dotted white line = smooth winding path to build", "", 0);
         lx2 = lx; ly += 20;
         int dx = lx;
-        foreach (var (lbl, col) in new[] { ("open door", "#27c24a"), ("fight gate (locks until cleared)", "#ff8a00"), ("valve gate (opens when drained)", "#ffd400"), ("secret door", "#9b59ff"), ("boss gate", "#000") })
+        foreach (var (lbl, col) in new[] { ("open door", "#27c24a"), ("fight gate (locks until cleared)", "#ff8a00"), ("objective gate (opens after the zone task)", "#ffd400"), ("secret door", "#9b59ff"), ("boss gate", "#000") })
         { sb.Append($"<line x1='{dx}' y1='{ly}' x2='{dx + 16}' y2='{ly}' stroke='{col}' stroke-width='5'/><text x='{dx + 20}' y='{ly + 3}' font-size='9.5' fill='#333'>{lbl}</text>"); dx += 30 + lbl.Length * 5; if (dx > w - 150) { dx = lx; ly += 16; } }
         SideView(sb, z, margin, oy + mapH + legendH, w - margin * 2, sideH);
         sb.Append("</svg>");

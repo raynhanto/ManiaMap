@@ -16,8 +16,7 @@ public static class Check
         {
             // Walk direction: leave through a North door, arrive through a South door.
             var a = dc.FromDoor.Direction; var b = dc.ToDoor.Direction;
-            var ok = (a == DoorDirection.North && b == DoorDirection.South) || (a == DoorDirection.South && b == DoorDirection.North)
-                  || (a == DoorDirection.East && b == DoorDirection.West) || (a == DoorDirection.West && b == DoorDirection.East); // E/W only after set pieces
+            var ok = (a == DoorDirection.North && b == DoorDirection.South) || (a == DoorDirection.South && b == DoorDirection.North);
             if (!ok)
             { why = $"door not south-entry ({dc.FromDoor.Direction}->{dc.ToDoor.Direction})"; return false; }
         }

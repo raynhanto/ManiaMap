@@ -87,7 +87,7 @@ public static class Tpl
         {
             if (--budget < 0) return false;
             var (r, c) = path[^1];
-            if (r == term) { int total = path.Count + tail; return total >= len - 1 && total <= len + 1 && Turns(path) >= Math.Max(3, (len - tail) * 2 / 7); }
+            if (r == term) { int total = path.Count + tail; return total >= len - 1 && total <= len + 1 && Turns(path) >= (len - tail <= 3 ? 0 : len - tail <= 5 ? 1 : Math.Max(3, (len - tail) * 2 / 7)); }
             var order = Enumerable.Range(0, 4).OrderBy(_ => rnd.Next()).ToArray();
             foreach (int d in order)
             {
@@ -117,7 +117,7 @@ public static class Tpl
     {
         for (int attempt = 0; attempt < 5000; attempt++)
         {
-            int R = rnd.Next(Math.Max(4, tail + 3), Math.Max(6, len / 2 + 4)), C = rnd.Next(4, 9);
+            int R = rnd.Next(Math.Max(3, tail + 2), Math.Max(5, len / 2 + 4)), C = rnd.Next(4, 9);
             var path = Walk(rnd, R, C, side, len, tail);
             if (path == null) continue;
             int minR = path.Min(p => p.Item1), minC = path.Min(p => p.Item2), maxR = path.Max(p => p.Item1), maxC = path.Max(p => p.Item2);

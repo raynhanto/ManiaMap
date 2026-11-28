@@ -3,8 +3,8 @@ using MPewsey.ManiaMap.Graphs;
 
 namespace Grotto;
 
-public class NodeSpec { public int Id; public string Name = "", Type = "", Group = ""; public double Y; public double? ExitY; public List<string> Feat = new(); }
-public class EdgeSpec { public int From, To; public string Name = "", Type = "trail", Group = ""; public bool Ramp, Flooded, Glass, Bridge, Lift; public List<string> Feat = new(); }
+public class NodeSpec { public int Id; public string Name = "", Type = "", Group = "", Monsters = ""; public double Y; public double? ExitY; public List<string> Feat = new(); }
+public class EdgeSpec { public int From, To; public string Name = "", Type = "trail", Group = ""; public bool Ramp, Flooded, Glass, Bridge, Lift, Gated; public string GateLabel = ""; public bool NoPacks; public List<string> Feat = new(); }
 
 public class ZoneSpec
 {
@@ -15,18 +15,19 @@ public class ZoneSpec
     public List<int> MainRoute = new();                 // node ids in walking order
     public TemplateGroups Groups = new();
     public string Variant = "";
+    public string Dungeon = "Sunken Grotto", Feel = "", Interaction = "", Role = "", Bg = "#1b5767", BgLabel = "deep water around everything";
 }
 
 public static class Zones
 {
     const int Pool = 5; // trail templates per length class
 
-    static void AddTrails(TemplateGroups g, Random rnd, string group, char side, int len, int tail = 0)
+    public static void AddTrails(TemplateGroups g, Random rnd, string group, char side, int len, int tail = 0)
     {
         for (int i = 0; i < Pool; i++) g.Add(group, Tpl.Trail(rnd, side, len, tail, $"Trail {group} #{i + 1}"));
     }
 
-    static void CommonRooms(TemplateGroups g)
+    public static void CommonRooms(TemplateGroups g)
     {
         g.Add("Arena", Tpl.Room("Arena 4x4", 4, 4, true, true));
         g.Add("Arena", Tpl.Room("Arena 5x5", 5, 5, true, true));
@@ -42,14 +43,14 @@ public static class Zones
         g.Add("Optional", Tpl.Room("Optional 3x4", 3, 4, false, false));
     }
 
-    static NodeSpec N(ZoneSpec z, int id, string name, string type, string group, double y, double? exitY = null, params string[] feat)
+    public static NodeSpec N(ZoneSpec z, int id, string name, string type, string group, double y, double? exitY = null, params string[] feat)
     {
         var n = new NodeSpec { Id = id, Name = name, Type = type, Group = group, Y = y, ExitY = exitY, Feat = feat.ToList() };
         z.Nodes[id] = n;
         var ln = z.Graph.AddNode(id); ln.Name = name; ln.TemplateGroup = group; ln.AddTag(type);
         return n;
     }
-    static EdgeSpec E(ZoneSpec z, int a, int b, string name, string type, string group, params string[] feat)
+    public static EdgeSpec E(ZoneSpec z, int a, int b, string name, string type, string group, params string[] feat)
     {
         var e = new EdgeSpec { From = a, To = b, Name = name, Type = type, Group = group, Feat = feat.ToList() };
         z.Edges.Add(e);

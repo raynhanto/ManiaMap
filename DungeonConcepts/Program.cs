@@ -5,6 +5,7 @@ using MPewsey.ManiaMap;
 using MPewsey.ManiaMap.Generators;
 using MPewsey.ManiaMap.Graphs;
 
+if (args.Length > 0 && args[0] == "dungeons") { Dungeons.DungeonMain.Run(args.Skip(1).ToArray()); return; }
 if (args.Length > 0 && args[0] == "grotto") { Grotto.Main2.Run(args.Skip(1).ToArray()); return; }
 // Usage: dotnet run -c Release -- <outputDir> [candidatesPerZone]
 var outDir = args.Length > 0 ? args[0] : "out";

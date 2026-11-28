@@ -9,9 +9,11 @@ public class GPart
     public string Name = "", Type = "", RoomId = ""; public bool Walkable = true;
     public List<GCell> Cells = new(); public List<GFeat> Feats = new();
     public List<(double r, double c)> Line = new(); // smooth centre line the Roblox path should follow (cell units)
+    public int TailStart = -1; // trail: first cell of a straight bridge deck
     public bool Overlay; // drawn on top of other cells (aqueduct, tunnel)
 }
 public class GDoor { public string From = "", To = "", Kind = ""; public int R1, C1, R2, C2; public string D1 = "", D2 = ""; public double X1, Z1, X2, Z2; }
+public class GGuide { public string Into = "", Branch = "main", Kind = ""; public int Order; public double R, C, H; public bool Straight; }
 public class GRun { public string Name = "", Type = ""; public List<(double d, double y, bool stairs)> Pts = new(); }
 
 public class GZone
@@ -21,6 +23,7 @@ public class GZone
     public List<GPart> Parts = new(); public List<GDoor> Doors = new(); public List<GRun> Route = new();
     public (double d, double y)? LiftTop, LiftBottom; public (double d0, double d1, double y)? PlazaGhost;
     public double RouteLen;
+    public List<GGuide> Guide = new();
     const int S = Rules.CellStuds;
     Dictionary<string, (int r, int c, string name)> roomPos = new();
 
@@ -54,6 +57,7 @@ public class GZone
         Width = Parts.Where(p => !p.Overlay).SelectMany(p => p.Cells).Max(c => c.C) - MinCol + 1; Depth = Parts.Where(p => !p.Overlay).SelectMany(p => p.Cells).Max(c => c.R) - MinRow + 1;
         BuildDoors(layout, nodeByKey, edgeByKey);
         BuildRoute(layout, nodeInfo);
+        BuildGuide();
     }
 
     // ---------- rooms ----------
@@ -120,9 +124,17 @@ public class GZone
         void Add(string kind, string label) { var (r, c) = Slot(slot++); part.Feats.Add(new GFeat { Kind = kind, Label = label, R = r, C = c }); }
         foreach (var f in n.Feat)
         {
-            var bits = f.Split(':'); string a = bits[0]; string arg = bits.Length > 1 ? bits[1] : "";
+            var bits = f.Split(':', 2); string a = bits[0]; string arg = bits.Length > 1 ? bits[1] : "";
             switch (a)
             {
+                case "group": part.Feats.Add(new GFeat { Kind = "group", Label = arg, R = (r0 + r1) / 2 + 0.5, C = (c0 + c1) / 2 + 0.5 }); break;
+                case "interact": Add("interact", arg); break;
+                case "elite": Add("elite", arg); break;
+                case "miniboss": Add("miniboss", arg); break;
+                case "hazard": Add("hazard", arg); break;
+                case "decor": Add("decor", arg); break;
+                case "boss": part.Feats.Add(new GFeat { Kind = "boss", Label = arg, R = (r0 + r1) / 2 + 0.5, C = (c0 + c1) / 2 + 0.5 }); break;
+                case "pad": part.Feats.Add(new GFeat { Kind = "pad", Label = "Exit pad", R = r0 + 1.2, C = (c0 + c1) / 2 + 0.5 }); break;
                 case "valve": Add("valve", $"Sluice valve {arg}"); break;
                 case "diver": Add("diver", $"Diver {arg}"); break;
                 case "lantern": for (int i = 0; i < int.Parse(arg); i++) Add("lantern", "Siren lantern"); break;
@@ -168,12 +180,13 @@ public class GZone
                 hs[i] = h;
             }
         }
-        var part = new GPart { Name = e.Name, Type = e.Type, RoomId = room.Id.ToString() };
+        var part = new GPart { Name = e.Name, Type = e.Type, RoomId = room.Id.ToString(), TailStart = e.Bridge ? tailStart : -1 };
         for (int i = 0; i < n; i++)
         {
             string kind = e.Lift ? "lift" : stairs[i] ? "stairs" : e.Glass ? "glass" : (e.Bridge && i >= tailStart) ? "bridge" : e.Flooded ? "flooded" : "floor";
             part.Cells.Add(new GCell { R = pr + path[i].r, C = pc + path[i].c, H = hs[i], Kind = kind });
         }
+        GFeat Beside0(int idx, string kind, string label) { idx = Math.Clamp(idx, 0, n - 1); return new GFeat { Kind = kind, Label = label, R = pr + path[idx].r + 0.5, C = pc + path[idx].c + 0.5 }; }
         // water features beside the trail
         GFeat Beside(int idx, string kind, string label)
         {
@@ -183,9 +196,13 @@ public class GZone
                 if (!occ.Contains((r + dr, c + dc))) { fr += dr * 0.85; fc += dc * 0.85; break; }
             return new GFeat { Kind = kind, Label = label, R = fr, C = fc };
         }
+        if (!e.NoPacks && e.Type != "secret-trail")
+            for (double dd = 60; dd < n * S - 18; dd += 60) part.Feats.Add(Beside0((int)Math.Round(dd / S - 0.5), "pack", "trail pack"));
         foreach (var f in e.Feat)
         {
-            var bits = f.Split(':'); int cnt = bits.Length > 1 ? int.Parse(bits[1]) : 1;
+            var g = f.Split(':', 2);
+            if (g[0] is "hazard" or "interact" or "decor") { part.Feats.Add(Beside((int)(0.5 * n), g[0], g.Length > 1 ? g[1] : g[0])); continue; }
+            var bits = f.Split(':'); int cnt = bits.Length > 1 && int.TryParse(bits[1], out var cc) ? cc : 1;
             if (bits[0] == "pools") for (int j = 0; j < cnt; j++) { int b = (int)((0.3 + 0.35 * j) * n); part.Feats.Add(Beside(b, "pool", "Siren pool")); part.Feats.Add(Beside(b + 2, "pool", "Siren pool")); }
             if (bits[0] == "waterfall") part.Feats.Add(Beside((int)(0.5 * n), "waterfall", "Waterfall"));
             if (bits[0] == "eel") part.Feats.Add(Beside((int)(0.7 * n), "eel", "Eel hole"));
@@ -194,6 +211,7 @@ public class GZone
         if (e.Lift) part.Feats.Add(new GFeat { Kind = "note", Label = $"Water lift y{ys:0} to y{ye:0}", R = pr + path[n / 2].r + 0.5, C = pc + path[n / 2].c + 0.5 });
         if (e.Bridge) part.Feats.Add(new GFeat { Kind = "note", Label = "Chain Bridge (straight)", R = pr + path[tailStart].r + 0.5, C = pc + path[tailStart].c + 0.5 });
         if (e.Glass) part.Feats.Add(new GFeat { Kind = "note", Label = "Glass Way (air tunnel)", R = pr + path[n / 2].r + 0.5, C = pc + path[n / 2].c + 0.5 });
+        if (e.Gated && !e.Flooded) part.Feats.Add(new GFeat { Kind = "note", Label = e.GateLabel, R = pr + path[Math.Max(0, n / 2 - 1)].r + 0.5, C = pc + path[Math.Max(0, n / 2 - 1)].c + 0.5 });
         if (e.Flooded) part.Feats.Add(new GFeat { Kind = "note", Label = "flooded until valve", R = pr + path[n / 2].r + 0.5, C = pc + path[n / 2].c + 0.5 });
         part.Line = Smooth(path.Select(q => (pr + q.r + 0.5, pc + q.c + 0.5)).ToList());
         Parts.Add(part);
@@ -214,6 +232,51 @@ public class GZone
         return pts;
     }
 
+    // ---------- AutoRun guide points (23 Nov 2026 rule) ----------
+    // Each leg into a chamber: room point (middle of the room left), starter (where the trail leaves it),
+    // a point on every corner, a bank pair 3 studs outside each bridge deck (first one Straight). Side rooms
+    // get their own branch; the exit leg goes from the last room's middle to the exit pad. Never skipped.
+    void BuildGuide()
+    {
+        var walk = Parts.Where(p => !p.Overlay && p.Walkable).GroupBy(p => p.RoomId).ToDictionary(g => g.Key, g => g.ToList());
+        GCell Mid(string key)
+        {
+            var cells = walk[key].SelectMany(p => p.Cells).ToList();
+            double r = cells.Average(c => c.R), c0 = cells.Average(c => c.C);
+            return cells.OrderBy(c => (c.R - r) * (c.R - r) + (c.C - c0) * (c.C - c0)).First();
+        }
+        string EKey(int a, int b) => walk.ContainsKey(EdgeKey(a, b)) ? EdgeKey(a, b) : EdgeKey(b, a);
+        void Leg(int from, int to, string into, string branch, bool endAtRoom)
+        {
+            int o = 1;
+            void P(double r, double c, double h, string kind, bool straight = false) => Guide.Add(new GGuide { Into = into, Branch = branch, Order = o++, R = r, C = c, H = h, Kind = kind, Straight = straight });
+            var m = Mid(NodeKey(from)); P(m.R + 0.5, m.C + 0.5, m.H, "room");
+            var tp = walk[EKey(from, to)][0]; var cl = tp.Cells; int n = cl.Count;
+            P(cl[0].R + 0.5, cl[0].C + 0.5, cl[0].H, "starter");
+            for (int i = 1; i < n - 1; i++)
+            {
+                if (tp.TailStart >= 0 && i >= tp.TailStart - 1) break;
+                var d1 = (cl[i].R - cl[i - 1].R, cl[i].C - cl[i - 1].C); var d2 = (cl[i + 1].R - cl[i].R, cl[i + 1].C - cl[i].C);
+                if (d1 != d2) P(cl[i].R + 0.5, cl[i].C + 0.5, cl[i].H, "corner");
+            }
+            if (tp.TailStart > 0)
+            {
+                var a = cl[tp.TailStart]; var b = cl[n - 1];
+                P(a.R + 1 + 3.0 / S, a.C + 0.5, a.H, "bridge-bank", true);   // 3 studs south of the deck's south end
+                P(b.R - 3.0 / S, b.C + 0.5, b.H, "bridge-bank");             // 3 studs north of the deck's north end
+            }
+            if (endAtRoom) { var e = Mid(NodeKey(to)); P(e.R + 0.5, e.C + 0.5, e.H, "room"); }
+        }
+        var route = Spec.MainRoute;
+        for (int k = 1; k < route.Count; k++) Leg(route[k - 1], route[k], $"{k}", "main", false);
+        var last = route[^1]; var lm = Mid(NodeKey(last));
+        var pad = walk[NodeKey(last)].SelectMany(p => p.Feats).FirstOrDefault(f => f.Kind == "pad");
+        Guide.Add(new GGuide { Into = "exit", Order = 1, R = lm.R + 0.5, C = lm.C + 0.5, H = lm.H, Kind = "room" });
+        if (pad != null) Guide.Add(new GGuide { Into = "exit", Order = 2, R = pad.R, C = pad.C, H = lm.H, Kind = "pad" });
+        foreach (var e in Spec.Edges.Where(e => !route.Contains(e.To) || !route.Contains(e.From)))
+            Leg(e.From, e.To, Spec.Nodes[e.To].Name, Spec.Nodes[e.To].Name, true);
+    }
+
     // ---------- separation rule ----------
     // Owner rule: no area may sit above/below another, and nothing across a height drop may be closer than 40 studs
     // (monsters on a lower level must never see or reach players on an upper level). Returns null when fine.
@@ -229,11 +292,11 @@ public class GZone
             {
                 var a = cells[i]; var b = cells[j];
                 double dist = Math.Sqrt(Math.Pow(a.c.R - b.c.R, 2) + Math.Pow(a.c.C - b.c.C, 2)) * S;
-                if (dist >= 40) continue;
+                if (dist - S >= 40) continue; // gap between cell edges, not centres
                 if (Math.Abs(a.c.H - b.c.H) <= 6) continue;
                 if (a.room == b.room && (a.c.Kind == "basin" || b.c.Kind == "basin")) continue; // the draining basin is part of its room
                 if (a.part == b.part && Math.Abs(a.idx - b.idx) <= 4) continue;
-                return $"{a.part} (y{a.c.H:0}) is within {dist:0} studs of {b.part} (y{b.c.H:0})";
+                return $"{a.part} (y{a.c.H:0}) is {dist - S:0} studs from {b.part} (y{b.c.H:0})";
             }
         return null;
     }
@@ -253,12 +316,14 @@ public class GZone
             d.R2 = troom.Position.X + td.Position.X; d.C2 = troom.Position.Y + td.Position.Y;
             (d.X1, d.Z1) = Pt(d.R1, d.C1, fd.Direction); (d.X2, d.Z2) = Pt(d.R2, d.C2, td.Direction);
             string a = TypeOf(d.From), b = TypeOf(d.To);
-            bool flooded = (edgeByKey.TryGetValue(d.From, out var ef) && ef.Flooded) || (edgeByKey.TryGetValue(d.To, out var et) && et.Flooded);
+            bool flooded = (edgeByKey.TryGetValue(d.From, out var ef) && (ef.Flooded || ef.Gated)) || (edgeByKey.TryGetValue(d.To, out var et) && (et.Flooded || et.Gated));
             d.Kind = (a, b) switch
             {
                 (_, "secret") or ("secret", _) or (_, "secret-trail") or ("secret-trail", _) => "secret",
                 (_, "boss") => "boss-gate",
-                _ when flooded => "valve-gate",
+                _ when flooded => "objective-gate",
+                ("event", _) => "gate-out",
+                (_, "event") => "gate-in",
                 ("arena", _) or ("plaza", _) => "gate-out",
                 (_, "arena") or (_, "plaza") => "gate-in",
                 _ => "open",
@@ -333,7 +398,7 @@ public class GZone
     // ---------- JSON ----------
     public object ToJson() => new
     {
-        id = Id, dungeon = "Sunken Grotto", zone = Zone, title = Spec.Title, seed = Seed, cellStuds = S,
+        id = Id, dungeon = Spec.Dungeon, role = Spec.Role, feel = Spec.Feel, interaction = Spec.Interaction, zone = Zone, title = Spec.Title, seed = Seed, cellStuds = S,
         note = "x = east, z = south, in studs from the top-left of the layout. y = floor height in studs (the game's absolute levels). Rooms are entered through their south door; set-piece exits may be east/west.",
         size = new { widthStuds = Width * S, depthStuds = Depth * S },
         parts = Parts.Select(p => new
@@ -346,5 +411,8 @@ public class GZone
         doors = Doors.Select(d => new { from = d.From, to = d.To, kind = d.Kind, fromPoint = new { x = d.X1, z = d.Z1, side = d.D1 }, toPoint = new { x = d.X2, z = d.Z2, side = d.D2 } }),
         routeProfile = Route.Select(r => new { name = r.Name, type = r.Type, points = r.Pts.Select(q => new { distance = q.d, y = Math.Round(q.y, 1), stairs = q.stairs }) }),
         mainRoute = Spec.MainRoute.Select(i => Spec.Nodes[i].Name),
+        routeLengthStuds = RouteLen,
+        autorunGuide = Guide.Select(g => new { into = g.Into, branch = g.Branch, order = g.Order, kind = g.Kind, straight = g.Straight, x = Math.Round((g.C - MinCol) * S, 1), z = Math.Round((g.R - MinRow) * S, 1), y = Math.Round(g.H, 1) }),
+        rules = "Rooms entered from the south; tall dressing only on north/west sides (camera looks from the south-east); trails 24 studs wide; arenas <= 140 studs (boss exempt); height only steps down on trails (slope <= 0.2); no stacked areas: >= 40 studs of rock between areas at different heights.",
     };
 }
