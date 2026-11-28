@@ -408,7 +408,7 @@
         },
         {
           "kind": "note",
-          "label": "Chain Bridge (straight)",
+          "label": "bridge deck (straight)",
           "x": 132,
           "z": 756
         }
@@ -893,7 +893,7 @@
         },
         {
           "kind": "note",
-          "label": "Chain Bridge (straight)",
+          "label": "bridge deck (straight)",
           "x": 108,
           "z": 492
         }
@@ -1416,7 +1416,7 @@
         },
         {
           "kind": "note",
-          "label": "Chain Bridge (straight)",
+          "label": "bridge deck (straight)",
           "x": 60,
           "z": 204
         }

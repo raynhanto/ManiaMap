@@ -209,7 +209,7 @@ public class GZone
             if (bits[0] == "lantern") for (int j = 0; j < cnt; j++) part.Feats.Add(Beside((int)((0.5 + 0.1 * j) * n), "lantern", "Siren lantern"));
         }
         if (e.Lift) part.Feats.Add(new GFeat { Kind = "note", Label = $"Water lift y{ys:0} to y{ye:0}", R = pr + path[n / 2].r + 0.5, C = pc + path[n / 2].c + 0.5 });
-        if (e.Bridge) part.Feats.Add(new GFeat { Kind = "note", Label = "Chain Bridge (straight)", R = pr + path[tailStart].r + 0.5, C = pc + path[tailStart].c + 0.5 });
+        if (e.Bridge) part.Feats.Add(new GFeat { Kind = "note", Label = e.Name.Contains("Chain") ? "Chain Bridge (straight)" : "bridge deck (straight)", R = pr + path[tailStart].r + 0.5, C = pc + path[tailStart].c + 0.5 });
         if (e.Glass) part.Feats.Add(new GFeat { Kind = "note", Label = "Glass Way (air tunnel)", R = pr + path[n / 2].r + 0.5, C = pc + path[n / 2].c + 0.5 });
         if (e.Gated && !e.Flooded) part.Feats.Add(new GFeat { Kind = "note", Label = e.GateLabel, R = pr + path[Math.Max(0, n / 2 - 1)].r + 0.5, C = pc + path[Math.Max(0, n / 2 - 1)].c + 0.5 });
         if (e.Flooded) part.Feats.Add(new GFeat { Kind = "note", Label = "flooded until valve", R = pr + path[n / 2].r + 0.5, C = pc + path[n / 2].c + 0.5 });
